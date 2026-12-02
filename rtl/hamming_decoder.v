@@ -45,3 +45,5 @@ assign data_out[0] = corrected[2];
 assign data_out[1] = corrected[4];
 assign data_out[2] = corrected[5];
 assign data_out[3] = corrected[6];
+
+endmodule
