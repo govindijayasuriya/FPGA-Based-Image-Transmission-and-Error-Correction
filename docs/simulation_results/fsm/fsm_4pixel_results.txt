@@ -1,0 +1,49 @@
+FSM CONTROLLER - FOUR PIXEL BEHAVIORAL SIMULATION
+================================================
+
+Date: 2026-12-04
+Tool: Vivado 2026.2
+FPGA: Nexys A7-100T
+Device: xc7a100tcsg324-1
+
+Design module: controller.v
+Testbench: tb_controller.v
+
+TEST CONFIGURATION
+------------------
+Clock frequency: 100 MHz
+Clock period: 10 ns
+Number of pixels: 4
+Pixel addresses: 0 to 3
+Mock BPSK delay: 48 clock cycles
+
+SIMULATION RESULTS
+------------------
+Reset condition: PASS
+Sequential pixel addressing: PASS
+Transmission sequencing: PASS
+Memory write sequencing: PASS
+Completion detection: PASS
+Return to IDLE: PASS
+
+Total transmission requests: 4
+Total pixel write requests: 4
+Failures: 0
+
+Transmission start times:
+Pixel 0: 65 ns
+Pixel 1: 615 ns
+Pixel 2: 1165 ns
+Pixel 3: 1715 ns
+
+Interval between transmissions: 550 ns
+Clock cycles between transmissions: 55
+Total simulation duration: 2270 ns
+
+FINAL RESULT: ALL TESTS PASSED
+
+LIMITATIONS
+-----------
+The BPSK transceiver is simulated using a testbench model.
+Actual image data, modulation and Hamming error correction
+are not tested in this independent FSM simulation.
