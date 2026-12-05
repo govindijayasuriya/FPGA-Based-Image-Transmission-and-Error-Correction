@@ -1,25 +1,30 @@
+
 module hamming_encoder (
-    input  [3:0] data_in,
-    output [6:0] codeword
+    input  wire [7:0]  data_in,
+    output wire [11:0] codeword
 );
 
-    // Parity bits
-    wire P1, P2, P4;
+    // Data bit mapping
+    wire D1 = data_in[7];
+    wire D2 = data_in[6];
+    wire D3 = data_in[5];
+    wire D4 = data_in[4];
+    wire D5 = data_in[3];
+    wire D6 = data_in[2];
+    wire D7 = data_in[1];
+    wire D8 = data_in[0];
 
-    // Calculate parity bits
-    assign P1 = data_in[0] ^ data_in[1] ^ data_in[3];
-    assign P2 = data_in[0] ^ data_in[2] ^ data_in[3];
-    assign P4 = data_in[1] ^ data_in[2] ^ data_in[3];
+    // Even parity calculations
+    wire P1 = D1 ^ D2 ^ D4 ^ D5 ^ D7;
+    wire P2 = D1 ^ D3 ^ D4 ^ D6 ^ D7;
+    wire P4 = D2 ^ D3 ^ D4 ^ D8;
+    wire P8 = D5 ^ D6 ^ D7 ^ D8;
 
-    // Position:  1   2   3   4   5   6   7
-    //           P1  P2  D1  P4  D2  D3  D4
-
-    assign codeword[0] = P1;
-    assign codeword[1] = P2;
-    assign codeword[2] = data_in[0];
-    assign codeword[3] = P4;
-    assign codeword[4] = data_in[1];
-    assign codeword[5] = data_in[2];
-    assign codeword[6] = data_in[3];
+    // Construct 12-bit codeword
+    assign codeword = {
+        P1, P2, D1, P4,
+        D2, D3, D4, P8,
+        D5, D6, D7, D8
+    };
 
 endmodule

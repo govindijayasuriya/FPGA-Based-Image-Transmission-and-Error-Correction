@@ -1,49 +1,65 @@
+
 module hamming_decoder (
-    input  wire [6:0] received,
-    output wire [2:0] syndrome,
-    output wire       error_detected,
-    output reg  [6:0] corrected,
-    output wire [3:0] data_out
+    input  wire [11:0] codeword_in,
+    output wire [7:0]  data_out,
+    output wire [3:0]  syndrome,
+    output wire        error_detected
 );
 
-// 1. Syndrome calculation
+    // Calculate syndrome bits using even parity
+    assign syndrome[0] =
+        codeword_in[11] ^
+        codeword_in[9]  ^
+        codeword_in[7]  ^
+        codeword_in[5]  ^
+        codeword_in[3]  ^
+        codeword_in[1];
 
-assign syndrome[0] = received[0] ^
-                     received[2] ^
-                     received[4] ^
-                     received[6];
+    assign syndrome[1] =
+        codeword_in[10] ^
+        codeword_in[9]  ^
+        codeword_in[6]  ^
+        codeword_in[5]  ^
+        codeword_in[2]  ^
+        codeword_in[1];
 
-assign syndrome[1] = received[1] ^
-                     received[2] ^
-                     received[5] ^
-                     received[6];
+    assign syndrome[2] =
+        codeword_in[8] ^
+        codeword_in[7]  ^
+        codeword_in[6]  ^
+        codeword_in[5]  ^
+        codeword_in[0];
 
-assign syndrome[2] = received[3] ^
-                     received[4] ^
-                     received[5] ^
-                     received[6];
+    assign syndrome[3] =
+        codeword_in[4] ^
+        codeword_in[3]  ^
+        codeword_in[2]  ^
+        codeword_in[1]  ^
+        codeword_in[0];
 
-// 2. Error detection                     
+    assign error_detected = (syndrome != 4'b0000);
 
-assign error_detected = (syndrome != 3'b000);
+    // Correct only valid single-bit positions 1 to 12
+    reg [11:0] corrected;
 
-// 3. Error correction
+    always @(*) begin
+        corrected = codeword_in;
 
-always @(*) begin
+        if ((syndrome >= 4'd1) && (syndrome <= 4'd12))
+            corrected[12 - syndrome] =
+                ~codeword_in[12 - syndrome];
+    end
 
-    corrected = received;
-
-    if (syndrome != 3'b000)
-        corrected[syndrome - 1] =
-            ~received[syndrome - 1];
-
-end
-
-// 4. Original data extraction
-
-assign data_out[0] = corrected[2];
-assign data_out[1] = corrected[4];
-assign data_out[2] = corrected[5];
-assign data_out[3] = corrected[6];
+    // Extract the eight original data bits
+    assign data_out = {
+        corrected[9],
+        corrected[7],
+        corrected[6],
+        corrected[5],
+        corrected[3],
+        corrected[2],
+        corrected[1],
+        corrected[0]
+    };
 
 endmodule

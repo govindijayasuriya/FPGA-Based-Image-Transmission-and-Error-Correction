@@ -1,117 +1,118 @@
 
-`timescale 1ns / 1ps
+`timescale 1ns/1ps
 
 module tb_decoder;
 
-    // Testbench inputs
-    reg [6:0] received;
-
-    // Decoder outputs
-    wire [2:0] syndrome;
+    reg  [11:0] codeword_in;
+    wire [7:0] data_out;
+    wire [3:0] syndrome;
     wire error_detected;
-    wire [6:0] corrected;
-    wire [3:0] data_out;
 
-    // Variables for testing
-    reg [3:0] original_data;
-    reg [6:0] original_codeword;
-    reg [6:0] expected_corrected;
-    reg [2:0] expected_syndrome;
+    reg [11:0] original_codeword;
+    reg [11:0] received_codeword;
+    reg [7:0] original_data;
 
     integer d;
     integer p;
     integer failures;
+    integer tests;
 
-    // Instantiate decoder
+    // Reference encoder for independent test generation
+    function [11:0] make_codeword;
+        input [7:0] d_in;
+        reg p1, p2, p4, p8;
+        begin
+            p1 = d_in[7] ^ d_in[6] ^
+                 d_in[4] ^ d_in[3] ^ d_in[1];
+
+            p2 = d_in[7] ^ d_in[5] ^
+                 d_in[4] ^ d_in[2] ^ d_in[1];
+
+            p4 = d_in[6] ^ d_in[5] ^
+                 d_in[4] ^ d_in[0];
+
+            p8 = d_in[3] ^ d_in[2] ^
+                 d_in[1] ^ d_in[0];
+
+            make_codeword = {
+                p1, p2, d_in[7], p4,
+                d_in[6:4], p8, d_in[3:0]
+            };
+        end
+    endfunction
+
+    // Decoder under test
     hamming_decoder uut (
-        .received(received),
+        .codeword_in(codeword_in),
+        .data_out(data_out),
         .syndrome(syndrome),
-        .error_detected(error_detected),
-        .corrected(corrected),
-        .data_out(data_out)
+        .error_detected(error_detected)
     );
 
     initial begin
-
         failures = 0;
+        tests = 0;
 
-        // Test all 16 data combinations
-        for (d = 0; d < 16; d = d + 1) begin
+        $display("======================================");
+        $display("HAMMING (12,8) DECODER TEST");
+        $display("Testing 256 data values");
+        $display("Testing no error + 12 error positions");
+        $display("======================================");
+
+        for (d = 0; d < 256; d = d + 1) begin
 
             original_data = d;
+            original_codeword = make_codeword(d);
 
-            // Generate original Hamming codeword
-            original_codeword[0] =
-                original_data[0] ^
-                original_data[1] ^
-                original_data[3];
+            for (p = 0; p <= 12; p = p + 1) begin
 
-            original_codeword[1] =
-                original_data[0] ^
-                original_data[2] ^
-                original_data[3];
+                received_codeword = original_codeword;
 
-            original_codeword[2] = original_data[0];
+                // Inject one error at position p
+                if (p != 0)
+                    received_codeword[12-p] =
+                        ~received_codeword[12-p];
 
-            original_codeword[3] =
-                original_data[1] ^
-                original_data[2] ^
-                original_data[3];
-
-            original_codeword[4] = original_data[1];
-            original_codeword[5] = original_data[2];
-            original_codeword[6] = original_data[3];
-
-            // Test no error and positions 1 to 7
-            for (p = 0; p < 8; p = p + 1) begin
-
-                received = original_codeword;
-                expected_corrected = original_codeword;
-
-                // Introduce one error when p is nonzero
-                if (p != 0) begin
-                    received[p - 1] =
-                        ~received[p - 1];
-                end
-
-                expected_syndrome = p;
+                codeword_in = received_codeword;
 
                 #10;
 
-                // Check all decoder outputs
+                tests = tests + 1;
+
                 if (
-                    (syndrome !== expected_syndrome) ||
-                    (corrected !== expected_corrected) ||
                     (data_out !== original_data) ||
+                    (syndrome !== p[3:0]) ||
                     (error_detected !== (p != 0))
                 ) begin
 
                     failures = failures + 1;
 
                     $display(
-                        "FAIL: Data=%b Position=%0d",
+                        "FAIL: Data=%h Position=%0d",
                         original_data, p
                     );
 
                     $display(
-                        "Received=%b Syndrome=%b Corrected=%b DataOut=%b",
-                        received, syndrome, corrected, data_out
+                        "Received=%b Syndrome=%b DataOut=%b",
+                        codeword_in, syndrome, data_out
                     );
-
                 end
 
             end
-
         end
 
-        // Final result
-        if (failures == 0)
-            $display("PASS: All 128 decoder test cases passed.");
+        $display("--------------------------------------");
+        $display("Total tests: %0d", tests);
+        $display("Failed tests: %0d", failures);
+
+        if ((failures == 0) && (tests == 3328))
+            $display("RESULT: ALL 3328 TESTS PASSED");
         else
-            $display("FAIL: %0d test cases failed.", failures);
+            $display("RESULT: DECODER TEST FAILED");
+
+        $display("======================================");
 
         $finish;
-
     end
 
 endmodule
