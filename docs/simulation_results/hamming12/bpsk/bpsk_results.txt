@@ -1,0 +1,71 @@
+BPSK COMMUNICATION SUBSYSTEM
+BEHAVIORAL SIMULATION RESULTS
+================================
+
+Tool: Vivado 2026.2
+FPGA: Nexys A7-100T
+Device: xc7a100tcsg324-1
+
+Design modules:
+bpsk_modulator.v
+bpsk_demodulator.v
+bpsk_channel.v
+bpsk_transceiver.v
+error_injector.v
+
+Testbench: tb_bpsk.v
+
+SYSTEM CONFIGURATION
+--------------------
+Codeword width: 12 bits
+Carrier sample width: 2 bits
+Samples per symbol: 4
+Samples per codeword: 48
+Valid error positions: 1 to 12
+
+TEST RESULTS
+------------
+Test 1 - Carrier samples
+Passed checks: 147
+Result: PASS
+
+Test 2 - Clean codewords
+Passed checks: 4096
+Result: PASS
+
+Test 3 - Symbol errors
+Passed checks: 49152
+Result: PASS
+
+Test 4 - Invalid / disabled
+Passed checks: 256
+Result: PASS
+
+Test 5 - Handshake
+Passed checks: 17
+Result: PASS
+
+OVERALL RESULTS
+---------------
+Total checks: 53668
+Passed checks: 53668
+Failed checks: 0
+Pass rate: 100%
+Simulation duration: 27292270 ns
+
+EXAMPLE TRANSMISSION
+--------------------
+Transmitted codeword: 011101001100
+Received codeword:    011100001100
+Injected error position: 6
+
+RESULT: ALL BPSK TESTS PASSED
+
+LIMITATIONS
+-----------
+Verification covers the digital BPSK communication
+subsystem under behavioral simulation.
+
+Analog transmission, physical channel performance,
+complete image recovery and physical FPGA operation
+have not yet been verified.

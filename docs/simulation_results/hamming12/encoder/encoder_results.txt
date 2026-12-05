@@ -1,0 +1,39 @@
+HAMMING (12,8) ENCODER
+BEHAVIORAL SIMULATION RESULTS
+==============================
+
+Date: December 5, 2026
+Tool: Vivado 2026.2
+FPGA: Nexys A7-100T
+Device: xc7a100tcsg324-1
+
+Design module: hamming_encoder.v
+Testbench: tb_encoder.v
+
+TEST CONFIGURATION
+------------------
+Input width: 8 bits
+Codeword width: 12 bits
+Total possible inputs: 256
+
+SIMULATION RESULTS
+------------------
+Total inputs tested: 256
+Passed tests: 256
+Failed tests: 0
+Pass rate: 100%
+Simulation duration: 2560 ns
+
+Compilation: PASS
+Elaboration: PASS
+Behavioral simulation: PASS
+
+RESULT: ALL 256 TESTS PASSED
+
+NOTES
+-----
+Warnings related to previously saved waveform
+configurations did not affect the simulation.
+
+This result verifies the individual encoder module.
+Complete image transmission verification is pending.

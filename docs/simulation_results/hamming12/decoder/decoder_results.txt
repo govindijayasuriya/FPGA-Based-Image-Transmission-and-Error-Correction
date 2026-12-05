@@ -1,0 +1,50 @@
+HAMMING (12,8) DECODER
+BEHAVIORAL SIMULATION RESULTS
+==============================
+
+Date: December 5, 2026
+Tool: Vivado 2026.2
+FPGA: Nexys A7-100T
+Device: xc7a100tcsg324-1
+
+Design module: hamming_decoder.v
+Testbench: tb_decoder.v
+
+TEST CONFIGURATION
+------------------
+Original data width: 8 bits
+Received codeword width: 12 bits
+Syndrome width: 4 bits
+
+Original data combinations: 256
+No-error cases: 256
+Single-bit error positions: 1 to 12
+Single-bit error cases: 3072
+Total test cases: 3328
+
+SIMULATION RESULTS
+------------------
+Total tests: 3328
+Passed tests: 3328
+Failed tests: 0
+Pass rate: 100%
+Simulation duration: 33280 ns
+
+Compilation: PASS
+Elaboration: PASS
+Behavioral simulation: PASS
+
+RESULT: ALL 3328 TESTS PASSED
+
+LIMITATIONS
+-----------
+Verification covers no-error and single-bit
+error conditions.
+
+Multiple-bit error correction is not guaranteed.
+
+Complete BPSK image transmission and physical
+FPGA verification remain pending.
+
+Warnings associated with old waveform
+configurations did not affect the simulation.
