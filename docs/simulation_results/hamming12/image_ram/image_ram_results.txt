@@ -1,0 +1,69 @@
+﻿IMAGE RAM - BEHAVIORAL SIMULATION
+=================================
+
+Date: December 6, 2026
+Tool: Vivado 2026.2
+FPGA: Nexys A7-100T
+Device: xc7a100tcsg324-1
+
+DESIGN INFORMATION
+------------------
+Design module: image_ram.v
+Testbench: tb_image_ram.v
+
+MEMORY CONFIGURATION
+--------------------
+Image dimensions: 8 x 8
+Memory locations: 64
+Pixel width: 8 bits
+Address width: 6 bits
+Address range: 0 to 63
+Memory capacity: 512 bits
+Read operation: Synchronous
+Write operation: Synchronous
+
+TEST PATTERN
+------------
+Pixel value = (4 x Address) + 2
+
+SIMULATION RESULTS
+------------------
+Compilation: PASS
+Elaboration: PASS
+Total pixels written: 64
+Total pixels read: 64
+Passed readback comparisons: 64
+Failed comparisons: 0
+Readback accuracy: 100%
+Simulation finish time: 1306 ns
+
+EXAMPLE VERIFIED PIXELS
+-----------------------
+Address 0  : 02
+Address 1  : 06
+Address 2  : 0A
+Address 16 : 42
+Address 32 : 82
+Address 60 : F2
+Address 61 : F6
+Address 62 : FA
+Address 63 : FE
+
+FINAL RESULT
+------------
+IMAGE RAM TEST PASSED
+
+All 64 memory locations successfully stored
+and returned their expected test pixel values.
+
+The Image RAM is ready for integrated testing
+with the Hamming decoder and FSM controller.
+
+LIMITATIONS
+-----------
+Behavioral simulation only.
+Physical FPGA operation is not yet verified.
+The test uses generated pixel values rather
+than the original flower image.
+Additional enable-signal and simultaneous
+read/write coverage has not been confirmed.
