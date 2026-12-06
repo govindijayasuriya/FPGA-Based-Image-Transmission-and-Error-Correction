@@ -1,0 +1,280 @@
+Time resolution is 1 ps
+
+INTEGRATED HAMMING BPSK IMAGE SYSTEM TEST
+
+========================================
+SCENARIO 1: Normal transmission
+Error enable=0 Position=0 Correction=1
+
+INTEGRATED HAMMING BPSK IMAGE SYSTEM TEST
+
+========================================
+SCENARIO 1: Normal transmission
+Error enable=0 Position=0 Correction=1
+Pixel 0: Original=42 Expected=42 Received=42
+Transmissions: 64
+Receptions   : 64
+RAM writes   : 64
+Expected pixel matches: 64 / 64
+Exact original matches: 64 / 64
+Original pixel recovery: 100.00%
+Wait cycles: 3584
+SCENARIO RESULT: PASS
+
+========================================
+SCENARIO 2: Error without correction
+Error enable=1 Position=6 Correction=0
+Pixel 0: Original=42 Expected=62 Received=62
+Transmissions: 64
+Receptions   : 64
+RAM writes   : 64
+Expected pixel matches: 64 / 64
+Exact original matches: 0 / 64
+Original pixel recovery: 0.00%
+Wait cycles: 3584
+SCENARIO RESULT: PASS
+
+========================================
+SCENARIO 3: Error with correction
+Error enable=1 Position=6 Correction=1
+Pixel 0: Original=42 Expected=42 Received=42
+Transmissions: 64
+Receptions   : 64
+RAM writes   : 64
+Expected pixel matches: 64 / 64
+Exact original matches: 64 / 64
+Original pixel recovery: 100.00%
+Wait cycles: 3584
+SCENARIO RESULT: PASS
+
+========================================
+SCENARIO 4: Valid error position test
+Error enable=1 Position=1 Correction=1
+Pixel 0: Original=42 Expected=42 Received=42
+Transmissions: 64
+Receptions   : 64
+RAM writes   : 64
+Expected pixel matches: 64 / 64
+Exact original matches: 64 / 64
+Original pixel recovery: 100.00%
+Wait cycles: 3584
+SCENARIO RESULT: PASS
+
+========================================
+SCENARIO 5: Valid error position test
+Error enable=1 Position=2 Correction=1
+Pixel 0: Original=42 Expected=42 Received=42
+Transmissions: 64
+Receptions   : 64
+RAM writes   : 64
+Expected pixel matches: 64 / 64
+Exact original matches: 64 / 64
+Original pixel recovery: 100.00%
+Wait cycles: 3584
+SCENARIO RESULT: PASS
+
+========================================
+SCENARIO 6: Valid error position test
+Error enable=1 Position=3 Correction=1
+Pixel 0: Original=42 Expected=42 Received=42
+Transmissions: 64
+Receptions   : 64
+RAM writes   : 64
+Expected pixel matches: 64 / 64
+Exact original matches: 64 / 64
+Original pixel recovery: 100.00%
+Wait cycles: 3584
+SCENARIO RESULT: PASS
+
+========================================
+SCENARIO 7: Valid error position test
+Error enable=1 Position=4 Correction=1
+Pixel 0: Original=42 Expected=42 Received=42
+Transmissions: 64
+Receptions   : 64
+RAM writes   : 64
+Expected pixel matches: 64 / 64
+Exact original matches: 64 / 64
+Original pixel recovery: 100.00%
+Wait cycles: 3584
+SCENARIO RESULT: PASS
+
+========================================
+SCENARIO 8: Valid error position test
+Error enable=1 Position=5 Correction=1
+Pixel 0: Original=42 Expected=42 Received=42
+Transmissions: 64
+Receptions   : 64
+RAM writes   : 64
+Expected pixel matches: 64 / 64
+Exact original matches: 64 / 64
+Original pixel recovery: 100.00%
+Wait cycles: 3584
+SCENARIO RESULT: PASS
+
+========================================
+SCENARIO 9: Valid error position test
+Error enable=1 Position=6 Correction=1
+Pixel 0: Original=42 Expected=42 Received=42
+Transmissions: 64
+Receptions   : 64
+RAM writes   : 64
+Expected pixel matches: 64 / 64
+Exact original matches: 64 / 64
+Original pixel recovery: 100.00%
+Wait cycles: 3584
+SCENARIO RESULT: PASS
+
+========================================
+SCENARIO 10: Valid error position test
+Error enable=1 Position=7 Correction=1
+Pixel 0: Original=42 Expected=42 Received=42
+Transmissions: 64
+Receptions   : 64
+RAM writes   : 64
+Expected pixel matches: 64 / 64
+Exact original matches: 64 / 64
+Original pixel recovery: 100.00%
+Wait cycles: 3584
+SCENARIO RESULT: PASS
+
+========================================
+SCENARIO 11: Valid error position test
+Error enable=1 Position=8 Correction=1
+Pixel 0: Original=42 Expected=42 Received=42
+Transmissions: 64
+Receptions   : 64
+RAM writes   : 64
+Expected pixel matches: 64 / 64
+Exact original matches: 64 / 64
+Original pixel recovery: 100.00%
+Wait cycles: 3584
+SCENARIO RESULT: PASS
+
+========================================
+SCENARIO 12: Valid error position test
+Error enable=1 Position=9 Correction=1
+Pixel 0: Original=42 Expected=42 Received=42
+Transmissions: 64
+Receptions   : 64
+RAM writes   : 64
+Expected pixel matches: 64 / 64
+Exact original matches: 64 / 64
+Original pixel recovery: 100.00%
+Wait cycles: 3584
+SCENARIO RESULT: PASS
+
+========================================
+SCENARIO 13: Valid error position test
+Error enable=1 Position=10 Correction=1
+Pixel 0: Original=42 Expected=42 Received=42
+Transmissions: 64
+Receptions   : 64
+RAM writes   : 64
+Expected pixel matches: 64 / 64
+Exact original matches: 64 / 64
+Original pixel recovery: 100.00%
+Wait cycles: 3584
+SCENARIO RESULT: PASS
+
+========================================
+SCENARIO 14: Valid error position test
+Error enable=1 Position=11 Correction=1
+Pixel 0: Original=42 Expected=42 Received=42
+Transmissions: 64
+Receptions   : 64
+RAM writes   : 64
+Expected pixel matches: 64 / 64
+Exact original matches: 64 / 64
+Original pixel recovery: 100.00%
+Wait cycles: 3584
+SCENARIO RESULT: PASS
+
+========================================
+SCENARIO 15: Valid error position test
+Error enable=1 Position=12 Correction=1
+Pixel 0: Original=42 Expected=42 Received=42
+Transmissions: 64
+Receptions   : 64
+RAM writes   : 64
+Expected pixel matches: 64 / 64
+Exact original matches: 64 / 64
+Original pixel recovery: 100.00%
+Wait cycles: 3584
+SCENARIO RESULT: PASS
+
+========================================
+SCENARIO 16: Invalid error position 0
+Error enable=1 Position=0 Correction=1
+Pixel 0: Original=42 Expected=42 Received=42
+Transmissions: 64
+Receptions   : 64
+RAM writes   : 64
+Expected pixel matches: 64 / 64
+Exact original matches: 64 / 64
+Original pixel recovery: 100.00%
+Wait cycles: 3584
+SCENARIO RESULT: PASS
+
+========================================
+SCENARIO 17: Invalid error position test
+Error enable=1 Position=13 Correction=1
+Pixel 0: Original=42 Expected=42 Received=42
+Transmissions: 64
+Receptions   : 64
+RAM writes   : 64
+Expected pixel matches: 64 / 64
+Exact original matches: 64 / 64
+Original pixel recovery: 100.00%
+Wait cycles: 3584
+SCENARIO RESULT: PASS
+
+========================================
+SCENARIO 18: Invalid error position test
+Error enable=1 Position=14 Correction=1
+Pixel 0: Original=42 Expected=42 Received=42
+Transmissions: 64
+Receptions   : 64
+RAM writes   : 64
+Expected pixel matches: 64 / 64
+Exact original matches: 64 / 64
+Original pixel recovery: 100.00%
+Wait cycles: 3584
+SCENARIO RESULT: PASS
+
+========================================
+SCENARIO 19: Invalid error position test
+Error enable=1 Position=15 Correction=1
+Pixel 0: Original=42 Expected=42 Received=42
+Transmissions: 64
+Receptions   : 64
+RAM writes   : 64
+Expected pixel matches: 64 / 64
+Exact original matches: 64 / 64
+Original pixel recovery: 100.00%
+Wait cycles: 3584
+SCENARIO RESULT: PASS
+
+========================================
+SCENARIO 20: Disabled error injector test
+Error enable=0 Position=6 Correction=1
+Pixel 0: Original=42 Expected=42 Received=42
+Transmissions: 64
+Receptions   : 64
+RAM writes   : 64
+Expected pixel matches: 64 / 64
+Exact original matches: 64 / 64
+Original pixel recovery: 100.00%
+Wait cycles: 3584
+SCENARIO RESULT: PASS
+
+========================================
+INTEGRATED SYSTEM TEST SUMMARY
+========================================
+Total scenarios : 20
+Total pixels    : 1280
+Passed checks   : 16842
+Failed checks   : 0
+RESULT: ALL INTEGRATED TESTS PASSED
+========================================
+$finish called at time : 730056 ns : File "E:/Projects/FPGA-Hamming-Encoder-Decoder/simulation/tb_top.v" Line 667
