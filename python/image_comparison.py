@@ -1,54 +1,82 @@
 from PIL import Image, ImageChops
 from pathlib import Path
+import math
 
 # Project paths
 project_dir = Path(__file__).resolve().parent.parent
+image_dir = project_dir / "data" / "images"
 
-original_path = project_dir / "data" / "images" / "flower_8x8.png"
-reconstructed_path = project_dir / "data" / "images" / "reconstructed_image_8x8.png"
-
-# Check that both images exist
-if not original_path.exists():
-    raise FileNotFoundError("Original image not found.")
-
-if not reconstructed_path.exists():
-    raise FileNotFoundError("Reconstructed image not found.")
-
-# Open both images as grayscale
+# Original image
+original_path = image_dir / "flower_8x8.png"
 original = Image.open(original_path).convert("L")
-reconstructed = Image.open(reconstructed_path).convert("L")
 
-# Check image dimensions
-if original.size != reconstructed.size:
-    raise ValueError("Image dimensions do not match.")
+# Reconstructed images
+images = {
+    "No Error": "reconstructed_no_error.png",
+    "Uncorrected": "reconstructed_uncorrected.png",
+    "Corrected": "reconstructed_corrected.png"
+}
 
-# Calculate pixel differences
-difference = ImageChops.difference(original, reconstructed)
+print("IMAGE QUALITY COMPARISON")
+print("=" * 65)
 
-difference_pixels = list(difference.getdata())
+for label, filename in images.items():
 
-total_difference = sum(difference_pixels)
-max_difference = max(difference_pixels)
-different_pixels = sum(1 for value in difference_pixels if value != 0)
+    image_path = image_dir / filename
 
-# Calculate mean absolute error
-mae = total_difference / len(difference_pixels)
+    if not image_path.exists():
+        raise FileNotFoundError(f"Image not found: {image_path}")
 
-# Save difference image
-difference_path = project_dir / "data" / "images" / "image_difference.png"
-difference.save(difference_path)
+    reconstructed = Image.open(image_path).convert("L")
 
-# Display results
-print("IMAGE COMPARISON RESULTS")
-print("------------------------")
-print("Image dimensions:", original.size)
-print("Total pixels:", len(difference_pixels))
-print("Different pixels:", different_pixels)
-print("Total absolute difference:", total_difference)
-print("Maximum pixel difference:", max_difference)
-print("Mean absolute error:", round(mae, 2))
+    if reconstructed.size != original.size:
+        raise ValueError(f"Dimension mismatch: {filename}")
 
-if different_pixels == 0:
-    print("RESULT: Images are identical.")
-else:
-    print("RESULT: Images are different.")
+    # Get pixel values
+    original_pixels = list(original.get_flattened_data())
+    reconstructed_pixels = list(reconstructed.get_flattened_data())
+
+    total_pixels = len(original_pixels)
+
+    # Calculate pixel recovery accuracy
+    matching_pixels = sum(
+        1 for a, b in zip(original_pixels, reconstructed_pixels)
+        if a == b
+    )
+
+    accuracy = (matching_pixels / total_pixels) * 100
+
+    # Calculate squared errors
+    squared_errors = [
+        (a - b) ** 2
+        for a, b in zip(original_pixels, reconstructed_pixels)
+    ]
+
+    mse = sum(squared_errors) / total_pixels
+
+    # Calculate PSNR
+    if mse == 0:
+        psnr = float("inf")
+    else:
+        psnr = 10 * math.log10((255 ** 2) / mse)
+
+    # Generate difference image
+    difference = ImageChops.difference(original, reconstructed)
+
+    difference_path = image_dir / f"difference_{label.lower().replace(' ', '_')}.png"
+    difference.save(difference_path)
+
+    # Display results
+    print(f"\n{label}")
+    print("-" * 40)
+    print(f"Matching pixels: {matching_pixels}/{total_pixels}")
+    print(f"Pixel recovery accuracy: {accuracy:.2f}%")
+    print(f"MSE: {mse:.2f}")
+
+    if math.isinf(psnr):
+        print("PSNR: Infinity (identical images)")
+    else:
+        print(f"PSNR: {psnr:.2f} dB")
+
+print("\n" + "=" * 65)
+print("IMAGE COMPARISON COMPLETED")
