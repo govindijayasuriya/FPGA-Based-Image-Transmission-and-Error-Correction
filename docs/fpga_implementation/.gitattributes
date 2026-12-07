@@ -1,0 +1,4 @@
+*.rpt -text
+*.log -text
+*.bit binary
+*.png binary

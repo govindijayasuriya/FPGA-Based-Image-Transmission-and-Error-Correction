@@ -1,0 +1,32 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2026.2 (win64) Build 6713330 Sat Nov 07 01:26:36 MST 2026
+| Date         : Tue Dec  8 00:40:33 2026
+| Host         : LAPTOP-JDF9GAQE running 64-bit major release  (build 9200)
+| Command      : report_utilization -hierarchical -file E:/Projects/FPGA-Hamming-Encoder-Decoder/docs/fpga_implementation/implementation/final_hierarchical_utilization.rpt
+| Design       : fpga_top
+| Device       : xc7a100tcsg324-1
+| Speed File   : -1
+| Design State : Routed
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++----------------------+------------------+------------+------------+---------+------+-----+--------+--------+------------+
+|       Instance       |      Module      | Total LUTs | Logic LUTs | LUTRAMs | SRLs | FFs | RAMB36 | RAMB18 | DSP Blocks |
++----------------------+------------------+------------+------------+---------+------+-----+--------+--------+------------+
+| fpga_top             |            (top) |        126 |        114 |      12 |    0 | 171 |      0 |      0 |          0 |
+|   (fpga_top)         |            (top) |         16 |         16 |       0 |    0 |  47 |      0 |      0 |          0 |
+|   system_inst        |      hamming_top |        102 |         90 |      12 |    0 | 100 |      0 |      0 |          0 |
+|     transceiver_inst | bpsk_transceiver |         57 |         57 |       0 |    0 |  61 |      0 |      0 |          0 |
++----------------------+------------------+------------+------------+---------+------+-----+--------+--------+------------+
+* Note: The sum of lower-level cells may be larger than their parent cells total, due to cross-hierarchy LUT combining
+
+
