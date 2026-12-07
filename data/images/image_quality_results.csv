@@ -1,0 +1,4 @@
+Scenario,Matching Pixels,Total Pixels,Pixel Recovery Accuracy (%),MAE,MSE,RMSE,PSNR (dB)
+No Error,64,64,100.0,0.0,0.0,0.0,Infinity
+Uncorrected,0,64,0.0,32.0,1024.0,32.0,18.027804042280984
+Corrected,64,64,100.0,0.0,0.0,0.0,Infinity
