@@ -4,37 +4,49 @@ from pathlib import Path
 # Project paths
 project_dir = Path(__file__).resolve().parent.parent
 
-input_mem = project_dir / "data" / "images" / "reconstructed_image_8x8.mem"
-output_image = project_dir / "data" / "images" / "reconstructed_image_8x8.png"
+simulation_dir = project_dir / "data" / "images" / "simulation_outputs"
+output_dir = project_dir / "data" / "images"
 
-# Read the recovered pixel values
-pixels = []
+# Simulation input and output files
+files = {
+    "received_no_error.mem": "reconstructed_no_error.png",
+    "received_uncorrected.mem": "reconstructed_uncorrected.png",
+    "received_corrected.mem": "reconstructed_corrected.png"
+}
 
-with open(input_mem, "r") as file:
-    for line in file:
-        value = line.strip()
+for input_name, output_name in files.items():
 
-        if value:
-            pixels.append(int(value, 16))
+    input_mem = simulation_dir / input_name
+    output_image = output_dir / output_name
 
-# Check that exactly 64 pixels are available
-if len(pixels) != 64:
-    raise ValueError(
-        f"Expected 64 pixels, but found {len(pixels)}"
-    )
+    pixels = []
 
-# Create an 8 x 8 grayscale image
-img = Image.new("L", (8, 8))
+    # Read pixel values
+    with open(input_mem, "r") as file:
+        for line in file:
+            value = line.strip()
 
-# Insert the recovered pixel values
-img.putdata(pixels)
+            if value:
+                pixel = int(value, 16)
 
-# Save the reconstructed image
-img.save(output_image)
+                if not 0 <= pixel <= 255:
+                    raise ValueError(f"Invalid pixel value: {value}")
 
-# Display results
-print("IMAGE RECONSTRUCTION SUCCESSFUL")
-print("Image dimensions:", img.size)
-print("Number of recovered pixels:", len(pixels))
-print("Bits per pixel: 8")
-print("Output image:", output_image)
+                pixels.append(pixel)
+
+    # Validate pixel count
+    if len(pixels) != 64:
+        raise ValueError(
+            f"{input_name}: Expected 64 pixels, found {len(pixels)}"
+        )
+
+    # Reconstruct 8x8 grayscale image
+    img = Image.new("L", (8, 8))
+    img.putdata(pixels)
+    img.save(output_image)
+
+    print(f"Reconstructed: {output_name}")
+    print(f"Pixels: {len(pixels)}")
+    print("-" * 35)
+
+print("ALL IMAGE RECONSTRUCTIONS SUCCESSFUL")
