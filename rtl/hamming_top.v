@@ -1,3 +1,4 @@
+
 `timescale 1ns / 1ps
 
 module hamming_top (
@@ -12,16 +13,19 @@ module hamming_top (
     input  wire [5:0] read_addr,
     output wire [7:0] read_pixel,
 
+    // UART image read interface
+    input  wire       uart_read_enable,
+    input  wire [5:0] uart_read_address,
+    output wire [7:0] uart_read_data,
+    output wire       uart_data_valid,
+
     output wire       busy,
     output wire       done,
     output wire [3:0] syndrome,
     output wire       error_detected
 );
 
-    // ==========================================
     // Internal signals
-    // ==========================================
-
     wire [7:0] pixel_addr;
     wire [7:0] pixel_in;
 
@@ -47,9 +51,6 @@ module hamming_top (
     reg [3:0] error_pos_reg;
     reg       correction_enable_reg;
 
-    // Capture settings when a new image starts.
-    // Keep settings unchanged throughout transmission.
-
     always @(posedge clk) begin
         if (rst) begin
             error_enable_reg      <= 1'b0;
@@ -63,10 +64,7 @@ module hamming_top (
         end
     end
 
-    // ==========================================
     // 1. FSM controller
-    // ==========================================
-
     controller #(
         .LAST_PIXEL(8'd63)
     ) controller_inst (
@@ -82,14 +80,9 @@ module hamming_top (
         .done(done)
     );
 
-    // Prevent RAM writes during reset.
-
     assign safe_write_en = write_en && !rst;
 
-    // ==========================================
     // 2. Original image ROM
-    // ==========================================
-
     image_rom rom_inst (
         .clk(clk),
         .read_enable(1'b1),
@@ -98,19 +91,13 @@ module hamming_top (
         .data_valid(rom_valid)
     );
 
-    // ==========================================
-    // 3. Hamming (12,8) encoder
-    // ==========================================
-
+    // 3. Hamming encoder
     hamming_encoder encoder_inst (
         .data_in(pixel_in),
         .codeword(codeword)
     );
 
-    // ==========================================
     // 4. BPSK transceiver
-    // ==========================================
-
     bpsk_transceiver transceiver_inst (
         .clk(clk),
         .rst(rst),
@@ -123,10 +110,7 @@ module hamming_top (
         .codeword_out(rx_codeword)
     );
 
-    // ==========================================
-    // 5. Hamming (12,8) decoder
-    // ==========================================
-
+    // 5. Hamming decoder
     hamming_decoder decoder_inst (
         .codeword_in(rx_codeword),
         .data_out(corrected_pixel),
@@ -134,10 +118,7 @@ module hamming_top (
         .error_detected(error_detected)
     );
 
-    // ==========================================
-    // 6. Extract data without correction
-    // ==========================================
-
+    // 6. Extract uncorrected data
     assign uncorrected_pixel = {
         rx_codeword[9],
         rx_codeword[7],
@@ -149,27 +130,30 @@ module hamming_top (
         rx_codeword[0]
     };
 
-    // ==========================================
-    // 7. Correction selection multiplexer
-    // ==========================================
-
+    // 7. Correction selection
     assign pixel_out = correction_enable_reg
                      ? corrected_pixel
                      : uncorrected_pixel;
 
-    // ==========================================
     // 8. Reconstructed image RAM
-    // ==========================================
-
     image_ram ram_inst (
         .clk(clk),
+
         .write_enable(safe_write_en),
         .write_address(pixel_addr[5:0]),
         .write_data(pixel_out),
+
+        // Existing switch-based read port
         .read_enable(1'b1),
         .read_address(read_addr),
         .read_data(read_pixel),
-        .data_valid(ram_valid)
+        .data_valid(ram_valid),
+
+        // New UART read port
+        .uart_read_enable(uart_read_enable),
+        .uart_read_address(uart_read_address),
+        .uart_read_data(uart_read_data),
+        .uart_data_valid(uart_data_valid)
     );
 
 endmodule

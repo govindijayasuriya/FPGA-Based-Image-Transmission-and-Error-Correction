@@ -1,4 +1,3 @@
-
 `timescale 1ns / 1ps
 
 module fpga_top #(
@@ -9,7 +8,8 @@ module fpga_top #(
     input  wire        btnU,
     input  wire [11:0] sw,
 
-    output wire [15:0] led
+    output wire [15:0] led,
+    output wire        uart_tx_pin
 );
 
     // ==========================================
@@ -36,8 +36,6 @@ module fpga_top #(
     reg [RESET_COUNTER_WIDTH-1:0] reset_counter = 0;
     reg rst = 1'b1;
 
-    // Hold reset until the reset button has
-    // remained released for the debounce period.
     always @(posedge clk) begin
         if (reset_request) begin
             reset_counter <= 0;
@@ -121,7 +119,24 @@ module fpga_top #(
     assign start = start_pulse && !busy && !rst;
 
     // ==========================================
-    // 6. Integrated image transmission system
+    // 6. UART interface signals
+    // ==========================================
+
+    wire uart_read_enable;
+    wire [5:0] uart_read_address;
+    wire [7:0] uart_read_data;
+    wire uart_data_valid;
+
+    wire uart_start;
+    wire [7:0] uart_data;
+    wire uart_busy;
+    wire uart_done;
+
+    wire transfer_done;
+    wire transfer_busy;
+
+    // ==========================================
+    // 7. Hamming image processing system
     // ==========================================
 
     hamming_top system_inst (
@@ -136,6 +151,11 @@ module fpga_top #(
         .read_addr(read_addr),
         .read_pixel(read_pixel),
 
+        .uart_read_enable(uart_read_enable),
+        .uart_read_address(uart_read_address),
+        .uart_read_data(uart_read_data),
+        .uart_data_valid(uart_data_valid),
+
         .busy(busy),
         .done(done),
         .syndrome(syndrome),
@@ -143,29 +163,58 @@ module fpga_top #(
     );
 
     // ==========================================
-    // 7. LED output assignments
+    // 8. Image UART sender
     // ==========================================
 
-    // Display reconstructed pixels only after
-    // the complete image transmission finishes.
+    image_uart_sender image_sender_inst (
+        .clk(clk),
+        .rst(rst),
+        .processing_done(done),
+
+        .ram_read_enable(uart_read_enable),
+        .ram_read_address(uart_read_address),
+        .ram_read_data(uart_read_data),
+        .ram_data_valid(uart_data_valid),
+
+        .uart_start(uart_start),
+        .uart_data(uart_data),
+        .uart_busy(uart_busy),
+        .uart_done(uart_done),
+
+        .transfer_done(transfer_done),
+        .transfer_busy(transfer_busy)
+    );
+
+    // ==========================================
+    // 9. UART transmitter
+    // ==========================================
+
+    uart_tx #(
+        .CLK_FREQ_HZ(100000000),
+        .BAUD_RATE(115200)
+    ) uart_tx_inst (
+        .clk(clk),
+        .rst(rst),
+        .start(uart_start),
+        .data_in(uart_data),
+        .tx(uart_tx_pin),
+        .busy(uart_busy),
+        .done(uart_done)
+    );
+
+    // ==========================================
+    // 10. LED output assignments
+    // ==========================================
 
     assign led[7:0] = (done && !rst)
                     ? read_pixel : 8'd0;
 
-    // Display final received codeword syndrome.
     assign led[11:8] = (done && !rst)
                      ? syndrome : 4'd0;
 
-    // Final received codeword error status.
     assign led[12] = done && error_detected && !rst;
-
-    // Transmission in progress.
     assign led[13] = busy && !rst;
-
-    // Image transmission completed.
     assign led[14] = done && !rst;
-
-    // Reserved for future image-wide error status.
     assign led[15] = 1'b0;
 
 endmodule
