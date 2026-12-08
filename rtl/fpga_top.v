@@ -116,7 +116,6 @@ module fpga_top #(
     wire error_detected;
     wire start;
 
-    assign start = start_pulse && !busy && !rst;
 
     // ==========================================
     // 6. UART interface signals
@@ -134,6 +133,23 @@ module fpga_top #(
 
     wire transfer_done;
     wire transfer_busy;
+    reg frame_sent;
+
+// Prevent a new image operation until
+// the previous UART transfer is complete.
+
+always @(posedge clk) begin
+    if (rst || start)
+        frame_sent <= 1'b0;
+    else if (transfer_done)
+        frame_sent <= 1'b1;
+end
+
+assign start = start_pulse &&
+               !busy &&
+               !rst &&
+               !transfer_busy &&
+               (!done || frame_sent);
 
     // ==========================================
     // 7. Hamming image processing system
