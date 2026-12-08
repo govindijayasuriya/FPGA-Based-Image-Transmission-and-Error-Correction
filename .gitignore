@@ -16,3 +16,13 @@
 # Windows
 Thumbs.db
 Desktop.ini
+
+# Python generated files
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Python virtual environments
+.venv/
+venv/
