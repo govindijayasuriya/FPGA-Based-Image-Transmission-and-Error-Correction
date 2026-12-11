@@ -15,7 +15,7 @@ The system combines Hamming(12,8) error correction, Binary Phase Shift Keying (B
 
 An 8-bit grayscale image is transmitted through a digitally modeled communication channel. Single-bit errors are intentionally introduced to evaluate the effectiveness of the Hamming error correction mechanism.
 
-Python is used for image conversion, reconstruction, visualization and quantitative performance analysis.
+Python is used for image conversion, reconstruction, visualization and quantitative performance analysis. The final design also transfers all 64 processed pixels to a computer through the onboard USB-UART bridge for physical image reconstruction.
 
 ## 2. Project Objectives
 
@@ -28,6 +28,7 @@ Python is used for image conversion, reconstruction, visualization and quantitat
 - Reconstruct and compare transmitted images.
 - Evaluate image recovery accuracy, MSE and PSNR.
 - Implement and verify the system on a physical FPGA.
+- Transfer processed images to a computer through USB-UART and demonstrate all three operating modes.
 
 ## 3. System Architecture
 
@@ -42,9 +43,13 @@ flowchart TD
     F --> H[Uncorrected Data Extraction]
     G --> I[Correction Selection]
     H --> I
-    I --> J[Image RAM]
-    J --> K[Recovered Image]
-    K --> L[Python Image Analysis]
+    I --> J[Dual-Port Image RAM]
+    J --> K[LED Pixel Display]
+    J --> U[UART Image Sender]
+    U --> T[UART Transmitter]
+    T --> V[USB-UART Bridge]
+    V --> L[Python Image Receiver]
+    L --> R[Reconstructed Image]
     M[FSM Controller] -.-> B
     M -.-> D
     M -.-> J
@@ -59,7 +64,8 @@ flowchart TD
 | FPGA development board | Digilent Nexys A7-100T |
 | FPGA device | Artix-7 XC7A100T |
 | System clock | 100 MHz |
-| Image processing | Python |
+| Image processing | Python, Pillow |
+| Host serial communication | PySerial, USB-UART (115200 baud, 8N1) |
 | Error correction | Hamming(12,8) |
 | Modulation | BPSK |
 | System control | Finite State Machine |
@@ -183,6 +189,24 @@ The integrated system verification included 20 image transmission operations cov
 
 These figures represent recorded simulation checks, not independent image transmissions.
 
+### Additional UART Verification
+
+| Verification | Result |
+|---|---|
+| UART transmitter | PASS (test byte `0xA5`) |
+| Dual-port image RAM | 258/258 checks passed |
+| Full FPGA UART integration | 682/682 checks passed |
+| Integration image packets | 3 |
+| Integration pixels | 192 |
+| Integration UART bytes | 198 |
+| Integration errors | 0 |
+
+These additional results are reported separately from the baseline totals above.
+
+- [UART transmitter simulation](docs/simulation_results/uart/)
+- [Dual-port RAM simulation](docs/simulation_results/image_ram_dual_port/)
+- [UART integration simulation](docs/simulation_results/uart_integration/)
+
 ## 12. FPGA Implementation Results
 
 The baseline switch-and-LED hardware design was synthesized, implemented and programmed onto the Nexys A7-100T FPGA.
@@ -213,6 +237,44 @@ The baseline switch-and-LED hardware design was synthesized, implemented and pro
 
 All specified timing constraints were satisfied for the baseline implementation. External input and output delay limitations are documented in the implementation report.
 
+### Final UART Implementation
+
+The UART-enabled design was implemented using Vivado 2026.2 for device `xc7a100tcsg324-1`. The bitstream was generated successfully on December 8, 2026.
+
+| Resource | Used | Available | Utilization |
+|---|---:|---:|---:|
+| Slice LUTs | 184 | 63,400 | 0.29% |
+| Slice Registers | 236 | 126,800 | 0.19% |
+| Slices | 83 | 15,850 | 0.52% |
+| Block RAM Tiles | 0 | 135 | 0.00% |
+| DSPs | 0 | 240 | 0.00% |
+| Bonded IOBs | 32 | 210 | 15.24% |
+
+The final utilization figures are from the post-placement report; the baseline figures above are post-route.
+
+| Post-routing timing parameter | Result |
+|---|---:|
+| Clock frequency | 100 MHz |
+| Clock period | 10 ns |
+| WNS | +4.169 ns |
+| TNS | 0.000 ns |
+| WHS | +0.069 ns |
+| THS | 0.000 ns |
+| Setup failing endpoints | 0 |
+| Hold failing endpoints | 0 |
+| Fully routed nets | 382/382 |
+| Routing errors | 0 |
+| Default DRC violations | 0 |
+
+All user-specified timing constraints were met. The timing report identifies 14 input ports and 16 output ports without specified external delays; complete external interface timing is therefore not verified.
+
+The archived UART bitstream matches the Vivado workspace bitstream by SHA256. The exact identity of the bitstream programmed during the physical demonstration was not independently recorded.
+
+- [Final UART bitstream](docs/fpga_implementation/uart_final/bitstream/fpga_top.bit)
+- [SHA256 checksum](docs/fpga_implementation/uart_final/bitstream/sha256.txt)
+- [Final implementation reports](docs/fpga_implementation/uart_final/reports/)
+- [Synthesis and implementation logs](docs/fpga_implementation/uart_final/logs/)
+
 ## 13. Physical FPGA Demonstration
 
 ### Normal Transmission
@@ -238,9 +300,19 @@ All specified timing constraints were satisfied for the baseline implementation.
 
 All nine selected physical pixel readback measurements matched their expected values.
 
-Physical testing was limited to selected pixels. Complete image recovery was verified through simulation.
+The baseline LED-based physical testing covered selected pixels. Complete numerical image recovery was verified through simulation.
 
 Additional control testing and its limitations are documented in the hardware verification report.
+
+### Final USB-UART Image Demonstration
+
+The final system transfers the processed image to a computer. Physical received-image evidence is available for all three operating modes.
+
+| Normal | Corrupted | Corrected |
+|---|---|---|
+| ![Normal](docs/hardware_testing/uart/normal_image.png) | ![Corrupted](docs/hardware_testing/uart/corrupted_image.png) | ![Corrected](docs/hardware_testing/uart/corrected_image.png) |
+
+These captures document physical image reception. The numerical accuracy, MSE and PSNR in Section 10 refer to simulation; a separate complete numerical comparison of the physical captures is not established here.
 
 ## 14. FPGA Input and Output Interface
 
@@ -269,6 +341,22 @@ Additional control testing and its limitations are documented in the hardware ve
 
 The syndrome and error-detected indicators represent the final received codeword.
 
+### USB-UART Output
+
+The UART sender reads the processed image from dual-port RAM and sends a fixed-length frame through the onboard USB-UART bridge. New processing requests are blocked during UART transmission.
+
+| Parameter | Value |
+|---|---|
+| Baud rate | 115200 |
+| Serial format | 8 data bits, no parity, 1 stop bit (8N1) |
+| Clock cycles per bit | 868 |
+| Frame header | `AA 55` (hexadecimal) |
+| Pixel payload | 64 bytes |
+| Total frame | 66 bytes |
+| Image format | 8 x 8, 8-bit grayscale |
+
+RTL: [UART transmitter](rtl/uart_tx.v), [image UART sender](rtl/image_processing/image_uart_sender.v), [image RAM](rtl/image_processing/image_ram.v).
+
 ## 15. Repository Structure
 
 ```text
@@ -280,6 +368,7 @@ FPGA-Based-Image-Transmission-and-Error-Correction/
 |   |-- Error injector
 |   |-- FSM controller
 |   |-- Image memory modules
+|   |-- UART transmitter and image sender
 |   `-- FPGA integration modules
 |
 |-- simulation/
@@ -292,7 +381,8 @@ FPGA-Based-Image-Transmission-and-Error-Correction/
 |   `-- Images, memory files and analysis results
 |
 |-- python/
-|   `-- Image processing scripts
+|   |-- Image processing scripts
+|   `-- receive_image.py
 |
 |-- docs/
 |   |-- architecture/
@@ -300,7 +390,9 @@ FPGA-Based-Image-Transmission-and-Error-Correction/
 |   |-- modules/
 |   |-- simulation_results/
 |   |-- fpga_implementation/
+|   |   `-- uart_final/ (bitstream, reports, logs)
 |   `-- hardware_testing/
+|       `-- uart/ (received images)
 |
 |-- archive/
 |   `-- Legacy implementation files
@@ -342,6 +434,36 @@ git clone https://github.com/govindijayasuriya/FPGA-Based-Image-Transmission-and
 9. Program the FPGA.
 10. Perform the hardware demonstration.
 
+### USB-UART Demonstration (Windows)
+
+Program the board using the [UART-enabled bitstream](docs/fpga_implementation/uart_final/bitstream/fpga_top.bit). Identify the board's serial COM port in Windows Device Manager.
+
+From the repository directory, install the dependencies:
+
+```powershell
+py -3 -m pip install pyserial pillow
+```
+
+Start the receiver before pressing BTNC:
+
+```powershell
+py -3 python/receive_image.py COM4
+```
+
+Replace `COM4` with the actual COM port.
+
+| Mode | Switches ON |
+|---|---|
+| Normal | SW11 |
+| Corrupted | SW7, SW8, SW10 |
+| Corrected | SW7, SW8, SW10, SW11 |
+
+Set all other switches OFF for these reference configurations. The corrupted and corrected modes select Hamming position 6.
+
+Press and release BTNC and wait for the receiver to finish. It reconstructs the 8 x 8 image and enlarges it to 400 x 400 using nearest-neighbor scaling, saving `received_image.png` in the current working directory. If the viewer does not open automatically, use `Invoke-Item received_image.png` in PowerShell.
+
+Rename or copy the output before the next run, because the receiver overwrites the same filename. Start the receiver again before each transmission.
+
 ## 17. Supporting Documentation
 
 - [System Architecture](docs/architecture/system_architecture.md)
@@ -355,6 +477,10 @@ git clone https://github.com/govindijayasuriya/FPGA-Based-Image-Transmission-and
 - [FPGA Programming Guide](docs/hardware_testing/fpga_programming_guide.md)
 - [Hardware Verification Report](docs/hardware_testing/hardware_verification_report.md)
 - [Hardware Testing Limitations](docs/hardware_testing/hardware_testing_limitations.md)
+
+- [Final UART implementation evidence](docs/fpga_implementation/uart_final/)
+- [Physical UART image captures](docs/hardware_testing/uart/)
+- [Python serial receiver](python/receive_image.py)
 
 ## 18. Team Members
 
@@ -373,7 +499,9 @@ All team members contributed to the development, verification, documentation and
 - The communication channel is digitally modeled.
 - The verified reference dataset is an 8 x 8 grayscale image.
 - Physical LED-based verification covers selected pixels.
-- Complete external interface timing verification is outside the baseline implementation scope.
+- Complete external interface timing verification is outside the verified scope of both implementations.
+- Physical UART captures demonstrate image reception; complete numerical recovery metrics are reported for simulation only.
+- The fixed-length UART protocol has no additional packet checksum or retransmission mechanism.
 
 ## 20. Future Improvements
 
@@ -381,7 +509,7 @@ All team members contributed to the development, verification, documentation and
 - Introduce configurable noise models.
 - Implement extended Hamming or more advanced error correction codes.
 - Investigate real-world communication channels.
-- Extend host-based image transfer and visualization.
+- Extend the host interface to support variable image sizes, packet integrity checks and retransmission.
 - Improve automated physical hardware verification.
 
 ## 21. Conclusion
@@ -390,7 +518,7 @@ The project demonstrates the integration of digital communication, error correct
 
 The verified system successfully detects and corrects controlled single-bit transmission errors, achieving 100% image recovery accuracy for the reference simulation dataset.
 
-FPGA implementation and selected physical hardware measurements demonstrate the practical feasibility of the proposed architecture.
+FPGA implementation, selected LED-based hardware measurements and USB-UART image reception demonstrate the practical feasibility of the proposed architecture. The final design connects FPGA-based error correction and digital communication to computer-based image reconstruction.
 
 ---
 
