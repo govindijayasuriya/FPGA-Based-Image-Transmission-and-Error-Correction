@@ -1,0 +1,461 @@
+
+*** Running vivado
+    with args -log fpga_top.vds -m64 -product Vivado -mode batch -messageDb vivado.pb -notrace -source fpga_top.tcl
+
+
+INFO: [Common 17-3922] A valid Vivado Design Suite BASIC license has been detected. Your current license is active and will expire on 23-nov-2027.
+#-----------------------------------------------------------
+# Vivado v2026.2 (64-bit)
+# SW Build 6713330 on Sat Nov 07 01:26:36 MST 2026
+# IP Build 6713107 on Fri Nov 06 12:30:50 MST 2026
+# SharedData Build 6713030 on Mon Nov 09 13:08:47 MST 2026
+# Start of session at: Tue Dec  8 18:16:12 2026
+# Process ID         : 6356
+# Current directory  : E:/Vivado_Workspace/Hamming_Encoder_Decoder_Project/Hamming_Encoder_Decoder_Project.runs/synth_1
+# Command line       : vivado.exe -log fpga_top.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source fpga_top.tcl
+# Log file           : E:/Vivado_Workspace/Hamming_Encoder_Decoder_Project/Hamming_Encoder_Decoder_Project.runs/synth_1/fpga_top.vds
+# Journal file       : E:/Vivado_Workspace/Hamming_Encoder_Decoder_Project/Hamming_Encoder_Decoder_Project.runs/synth_1\vivado.jou
+# Running On         : LAPTOP-JDF9GAQE
+# Platform           : Windows 11
+# Operating System   : 26300
+# Processor Detail   : 13th Gen Intel(R) Core(TM) i3-1315U
+# CPU Frequency      : 2496 MHz
+# CPU Physical cores : 6
+# CPU Logical cores  : 8
+# Host memory        : 16795 MB
+# Swap memory        : 9126 MB
+# Total Virtual      : 25921 MB
+# Available Virtual  : 5552 MB
+#-----------------------------------------------------------
+
+****** Vivado v2026.2 (64-bit)
+  **** SW Build 6713330 on Sat Nov 07 01:26:36 MST 2026
+  **** IP Build 6713107 on Fri Nov 06 12:30:50 MST 2026
+  **** SharedData Build 6713030 on Mon Nov 09 13:08:47 MST 2026
+  **** Start of session at: Tue Dec  8 18:16:12 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source fpga_top.tcl -notrace
+create_project: Time (s): cpu = 00:00:43 ; elapsed = 00:00:27 . Memory (MB): peak = 584.207 ; gain = 303.406
+Command: synth_design -top fpga_top -part xc7a100tcsg324-1
+Starting synth_design
+Attempting to get a license for feature 'Vivado_Synthesis' and/or device 'xc7a100t'
+INFO: [Common 17-349] Got license for feature 'Vivado_Synthesis' and/or device 'xc7a100t'
+INFO: [Device 21-403] Loading part xc7a100tcsg324-1
+INFO: [Netlist 29-5289] Load Part complete. Time (s): cpu = 00:00:05 ; elapsed = 00:00:34 . Memory (MB): peak = 836.570 ; gain = 196.941 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Designutils 20-5008] Incremental synthesis strategy default
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 2 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 3080
+---------------------------------------------------------------------------------
+Starting RTL Elaboration : Time (s): cpu = 00:00:15 ; elapsed = 00:00:18 . Memory (MB): peak = 1436.434 ; gain = 594.824
+---------------------------------------------------------------------------------
+INFO: [Synth 8-6157] synthesizing module 'fpga_top' [E:/Projects/FPGA-Hamming-Encoder-Decoder/rtl/fpga_top.v:3]
+INFO: [Synth 8-6157] synthesizing module 'button_debounce' [E:/Projects/FPGA-Hamming-Encoder-Decoder/rtl/button_debounce.v:4]
+	Parameter DEBOUNCE_CYCLES bound to: 1000000 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'button_debounce' (0#1) [E:/Projects/FPGA-Hamming-Encoder-Decoder/rtl/button_debounce.v:4]
+INFO: [Synth 8-6157] synthesizing module 'hamming_top' [E:/Projects/FPGA-Hamming-Encoder-Decoder/rtl/hamming_top.v:4]
+INFO: [Synth 8-6157] synthesizing module 'controller' [E:/Projects/FPGA-Hamming-Encoder-Decoder/rtl/controller.v:4]
+	Parameter LAST_PIXEL bound to: 8'b00111111 
+INFO: [Synth 8-226] default block is never used [E:/Projects/FPGA-Hamming-Encoder-Decoder/rtl/controller.v:47]
+INFO: [Synth 8-6155] done synthesizing module 'controller' (0#1) [E:/Projects/FPGA-Hamming-Encoder-Decoder/rtl/controller.v:4]
+INFO: [Synth 8-6157] synthesizing module 'image_rom' [E:/Projects/FPGA-Hamming-Encoder-Decoder/rtl/image_processing/image_rom.v:1]
+INFO: [Synth 8-3876] $readmem data file 'image_8x8.mem' is read successfully [E:/Projects/FPGA-Hamming-Encoder-Decoder/rtl/image_processing/image_rom.v:14]
+INFO: [Synth 8-6155] done synthesizing module 'image_rom' (0#1) [E:/Projects/FPGA-Hamming-Encoder-Decoder/rtl/image_processing/image_rom.v:1]
+INFO: [Synth 8-6157] synthesizing module 'hamming_encoder' [E:/Projects/FPGA-Hamming-Encoder-Decoder/rtl/hamming_encoder.v:2]
+INFO: [Synth 8-6155] done synthesizing module 'hamming_encoder' (0#1) [E:/Projects/FPGA-Hamming-Encoder-Decoder/rtl/hamming_encoder.v:2]
+INFO: [Synth 8-6157] synthesizing module 'bpsk_transceiver' [E:/Projects/FPGA-Hamming-Encoder-Decoder/rtl/bpsk_transceiver.v:16]
+INFO: [Synth 8-6157] synthesizing module 'bpsk_modulator' [E:/Projects/FPGA-Hamming-Encoder-Decoder/rtl/bpsk_modulator.v:13]
+INFO: [Synth 8-6155] done synthesizing module 'bpsk_modulator' (0#1) [E:/Projects/FPGA-Hamming-Encoder-Decoder/rtl/bpsk_modulator.v:13]
+INFO: [Synth 8-6157] synthesizing module 'bpsk_channel' [E:/Projects/FPGA-Hamming-Encoder-Decoder/rtl/bpsk_channel.v:8]
+INFO: [Synth 8-6157] synthesizing module 'error_injector' [E:/Projects/FPGA-Hamming-Encoder-Decoder/rtl/error_injector.v:9]
+INFO: [Synth 8-6155] done synthesizing module 'error_injector' (0#1) [E:/Projects/FPGA-Hamming-Encoder-Decoder/rtl/error_injector.v:9]
+INFO: [Synth 8-6155] done synthesizing module 'bpsk_channel' (0#1) [E:/Projects/FPGA-Hamming-Encoder-Decoder/rtl/bpsk_channel.v:8]
+INFO: [Synth 8-6157] synthesizing module 'bpsk_demodulator' [E:/Projects/FPGA-Hamming-Encoder-Decoder/rtl/bpsk_demodulator.v:14]
+INFO: [Synth 8-6155] done synthesizing module 'bpsk_demodulator' (0#1) [E:/Projects/FPGA-Hamming-Encoder-Decoder/rtl/bpsk_demodulator.v:14]
+INFO: [Synth 8-226] default block is never used [E:/Projects/FPGA-Hamming-Encoder-Decoder/rtl/bpsk_transceiver.v:90]
+INFO: [Synth 8-6155] done synthesizing module 'bpsk_transceiver' (0#1) [E:/Projects/FPGA-Hamming-Encoder-Decoder/rtl/bpsk_transceiver.v:16]
+INFO: [Synth 8-6157] synthesizing module 'hamming_decoder' [E:/Projects/FPGA-Hamming-Encoder-Decoder/rtl/hamming_decoder.v:2]
+INFO: [Synth 8-6155] done synthesizing module 'hamming_decoder' (0#1) [E:/Projects/FPGA-Hamming-Encoder-Decoder/rtl/hamming_decoder.v:2]
+INFO: [Synth 8-6157] synthesizing module 'image_ram' [E:/Projects/FPGA-Hamming-Encoder-Decoder/rtl/image_processing/image_ram.v:1]
+INFO: [Synth 8-6155] done synthesizing module 'image_ram' (0#1) [E:/Projects/FPGA-Hamming-Encoder-Decoder/rtl/image_processing/image_ram.v:1]
+INFO: [Synth 8-6155] done synthesizing module 'hamming_top' (0#1) [E:/Projects/FPGA-Hamming-Encoder-Decoder/rtl/hamming_top.v:4]
+INFO: [Synth 8-6157] synthesizing module 'image_uart_sender' [E:/Projects/FPGA-Hamming-Encoder-Decoder/rtl/image_processing/image_uart_sender.v:3]
+INFO: [Synth 8-6155] done synthesizing module 'image_uart_sender' (0#1) [E:/Projects/FPGA-Hamming-Encoder-Decoder/rtl/image_processing/image_uart_sender.v:3]
+INFO: [Synth 8-6157] synthesizing module 'uart_tx' [E:/Projects/FPGA-Hamming-Encoder-Decoder/rtl/uart_tx.v:3]
+	Parameter CLK_FREQ_HZ bound to: 100000000 - type: integer 
+	Parameter BAUD_RATE bound to: 115200 - type: integer 
+INFO: [Synth 8-226] default block is never used [E:/Projects/FPGA-Hamming-Encoder-Decoder/rtl/uart_tx.v:52]
+INFO: [Synth 8-6155] done synthesizing module 'uart_tx' (0#1) [E:/Projects/FPGA-Hamming-Encoder-Decoder/rtl/uart_tx.v:3]
+INFO: [Synth 8-6155] done synthesizing module 'fpga_top' (0#1) [E:/Projects/FPGA-Hamming-Encoder-Decoder/rtl/fpga_top.v:3]
+WARNING: [Synth 8-3936] Found unconnected internal register 'corrected_reg' and it is trimmed from '12' to '10' bits. [E:/Projects/FPGA-Hamming-Encoder-Decoder/rtl/hamming_decoder.v:46]
+WARNING: [Synth 8-3917] design fpga_top has port led[15] driven by constant 0
+---------------------------------------------------------------------------------
+Finished RTL Elaboration : Time (s): cpu = 00:00:20 ; elapsed = 00:00:24 . Memory (MB): peak = 1562.418 ; gain = 720.809
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:20 ; elapsed = 00:00:24 . Memory (MB): peak = 1562.418 ; gain = 720.809
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:20 ; elapsed = 00:00:24 . Memory (MB): peak = 1562.418 ; gain = 720.809
+---------------------------------------------------------------------------------
+INFO: [Netlist 29-5289] Open Elaborated Results complete. Time (s): cpu = 00:00:21 ; elapsed = 00:00:24 . Memory (MB): peak = 1562.418 ; gain = 725.848 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Setting Enhanced DCP Attributes complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1562.418 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Create Netlist complete. Time (s): cpu = 00:00:21 ; elapsed = 00:00:24 . Memory (MB): peak = 1562.418 ; gain = 725.848 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] DCP Stitching complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 1562.418 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Edif Stitching complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 1562.418 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Constraints 18-14654] Skipping HD inserted LUT1 Buffers
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.009 . Memory (MB): peak = 1562.418 ; gain = 0.000
+INFO: [Netlist 29-5289] Process Internal Macro Cells complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.033 . Memory (MB): peak = 1562.418 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Finish Netlist Setup complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.008 . Memory (MB): peak = 1562.418 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Post Process Netlist complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.130 . Memory (MB): peak = 1562.418 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Open And Process Netlist complete. Time (s): cpu = 00:00:26 ; elapsed = 00:00:58 . Memory (MB): peak = 1562.418 ; gain = 922.789 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Extract Resynth RTDs complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1562.418 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Create Floor Plan complete. Time (s): cpu = 00:00:02 ; elapsed = 00:00:03 . Memory (MB): peak = 1562.418 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Netlist 29-5289] Process Design Block Model complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1562.418 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Initializing Timer complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.148 . Memory (MB): peak = 1562.418 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Update AIE/NOC connections complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1562.418 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Run MLO (early) complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 1562.418 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Shape Building complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.017 . Memory (MB): peak = 1562.418 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Read Chipscope complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1562.418 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+
+Processing XDC Constraints
+Initializing timing engine
+INFO: [Netlist 29-5289] Read Constraints -> Read Early XDC complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 1600.336 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+Parsing XDC File [E:/Projects/FPGA-Hamming-Encoder-Decoder/constraints/nexys_a7.xdc]
+Finished Parsing XDC File [E:/Projects/FPGA-Hamming-Encoder-Decoder/constraints/nexys_a7.xdc]
+INFO: [Netlist 29-5289] Parse XDC File E:/Projects/FPGA-Hamming-Encoder-Decoder/constraints/nexys_a7.xdc complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:01 . Memory (MB): peak = 1603.516 ; gain = 3.180 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Project 1-236] Implementation specific constraints were found while reading constraint file [E:/Projects/FPGA-Hamming-Encoder-Decoder/constraints/nexys_a7.xdc]. These constraints will be ignored for synthesis but will be used in implementation. Impacted constraints are listed in the file [.Xil/fpga_top_propImpl.xdc].
+Resolution: To avoid this warning, move constraints listed in [.Xil/fpga_top_propImpl.xdc] to another XDC file and exclude this new file from synthesis with the used_in_synthesis property (File Properties dialog in GUI) and re-run elaboration/synthesis.
+INFO: [Netlist 29-5289] Evaluating Saved Patterns Data complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1603.516 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Read Normal XDC complete. Time (s): cpu = 00:00:01 ; elapsed = 00:00:01 . Memory (MB): peak = 1604.918 ; gain = 4.582 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Read Late XDC complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1604.918 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+Completed Processing XDC Constraints
+
+INFO: [Netlist 29-5289] Read Constraints -> Read Chipscope complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1604.918 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints (total) complete. Time (s): cpu = 00:00:01 ; elapsed = 00:00:02 . Memory (MB): peak = 1604.918 ; gain = 42.500 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Finish Opening Design complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.012 . Memory (MB): peak = 1604.918 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 1604.918 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+INFO: [Netlist 29-5289] Evaluating Saved Patterns Data complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1606.102 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+Constraint Validation Runtime : Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.027 . Memory (MB): peak = 1606.102 ; gain = 0.000
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:43 ; elapsed = 00:00:49 . Memory (MB): peak = 1606.102 ; gain = 764.492
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xc7a100tcsg324-1
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:43 ; elapsed = 00:00:49 . Memory (MB): peak = 1606.102 ; gain = 764.492
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying 'set_property' XDC Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:43 ; elapsed = 00:00:49 . Memory (MB): peak = 1606.102 ; gain = 764.492
+---------------------------------------------------------------------------------
+INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'controller'
+INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'image_uart_sender'
+INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'uart_tx'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                    IDLE |                         00000001 |                              000
+              READ_PIXEL |                         00000010 |                              001
+                  ENCODE |                         00000100 |                              010
+                TX_START |                         00001000 |                              011
+                 WAIT_RX |                         00010000 |                              100
+                  DECODE |                         00100000 |                              101
+             STORE_PIXEL |                         01000000 |                              110
+              NEXT_PIXEL |                         10000000 |                              111
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'one-hot' in module 'controller'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                    IDLE |                             0000 |                             0000
+                 HEADER1 |                             0001 |                             0001
+                 WAIT_H1 |                             0010 |                             0010
+                 HEADER2 |                             0011 |                             0011
+                 WAIT_H2 |                             0100 |                             0100
+                READ_REQ |                             0101 |                             0101
+                WAIT_RAM |                             0110 |                             0110
+              SEND_PIXEL |                             0111 |                             0111
+              WAIT_PIXEL |                             1000 |                             1000
+                  FINISH |                             1001 |                             1001
+              WAIT_CLEAR |                             1010 |                             1010
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'sequential' in module 'image_uart_sender'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                    IDLE |                               00 |                               00
+                   START |                               01 |                               01
+                    DATA |                               10 |                               10
+                    STOP |                               11 |                               11
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'sequential' in module 'uart_tx'
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:45 ; elapsed = 00:00:51 . Memory (MB): peak = 1606.102 ; gain = 764.492
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input   32 Bit       Adders := 1     
+	   2 Input   20 Bit       Adders := 1     
+	   2 Input   10 Bit       Adders := 1     
+	   2 Input    8 Bit       Adders := 1     
+	   2 Input    6 Bit       Adders := 1     
+	   2 Input    4 Bit       Adders := 3     
+	   3 Input    4 Bit       Adders := 1     
+	   2 Input    3 Bit       Adders := 1     
+	   2 Input    2 Bit       Adders := 4     
++---XORs : 
+	   2 Input      1 Bit         XORs := 3     
+	   3 Input      1 Bit         XORs := 3     
+	   5 Input      1 Bit         XORs := 5     
++---Registers : 
+	               20 Bit    Registers := 1     
+	               12 Bit    Registers := 5     
+	               10 Bit    Registers := 1     
+	                8 Bit    Registers := 7     
+	                6 Bit    Registers := 1     
+	                4 Bit    Registers := 5     
+	                3 Bit    Registers := 1     
+	                2 Bit    Registers := 3     
+	                1 Bit    Registers := 23    
++---RAMs : 
+	              512 Bit	(64 X 8 bit)          RAMs := 1     
++---Muxes : 
+	   2 Input   12 Bit        Muxes := 1     
+	   2 Input   10 Bit        Muxes := 1     
+	   4 Input   10 Bit        Muxes := 1     
+	   8 Input    8 Bit        Muxes := 2     
+	   2 Input    8 Bit        Muxes := 3     
+	  11 Input    8 Bit        Muxes := 1     
+	  11 Input    6 Bit        Muxes := 1     
+	   3 Input    4 Bit        Muxes := 2     
+	   2 Input    4 Bit        Muxes := 5     
+	  11 Input    4 Bit        Muxes := 1     
+	   4 Input    3 Bit        Muxes := 1     
+	   2 Input    2 Bit        Muxes := 5     
+	   4 Input    2 Bit        Muxes := 2     
+	   2 Input    1 Bit        Muxes := 21    
+	   8 Input    1 Bit        Muxes := 3     
+	   3 Input    1 Bit        Muxes := 2     
+	  11 Input    1 Bit        Muxes := 8     
+	   4 Input    1 Bit        Muxes := 8     
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 240 (col length:80)
+BRAMs: 270 (col length: RAMB18 80 RAMB36 40)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+WARNING: [Synth 8-3917] design fpga_top has port led[15] driven by constant 0
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:52 ; elapsed = 00:00:59 . Memory (MB): peak = 1663.043 ; gain = 821.434
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+ROM: Preliminary Mapping Report
++------------+--------------+---------------+----------------+
+|Module Name | RTL Object   | Depth x Width | Implemented As | 
++------------+--------------+---------------+----------------+
+|image_rom   | image_memory | 64x8          | LUT            | 
+|fpga_top    | p_0_out      | 64x8          | LUT            | 
++------------+--------------+---------------+----------------+
+
+
+Distributed RAM: Preliminary Mapping Report (see note below)
++------------+---------------------------------------+-----------+----------------------+-------------+
+|Module Name | RTL Object                            | Inference | Size (Depth x Width) | Primitives  | 
++------------+---------------------------------------+-----------+----------------------+-------------+
+|fpga_top    | system_inst/ram_inst/image_memory_reg | Implied   | 64 x 8               | RAM64M x 6  | 
++------------+---------------------------------------+-----------+----------------------+-------------+
+
+Note: The table above is a preliminary report that shows the Distributed RAMs at the current stage of the synthesis flow. Some Distributed RAMs may be reimplemented as non Distributed RAM primitives later in the synthesis flow. Multiple instantiated RAMs are reported only once.
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying XDC Timing Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:01:07 ; elapsed = 00:01:15 . Memory (MB): peak = 1795.254 ; gain = 953.645
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:01:09 ; elapsed = 00:01:17 . Memory (MB): peak = 1834.348 ; gain = 992.738
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+Distributed RAM: Final Mapping Report
++------------+---------------------------------------+-----------+----------------------+-------------+
+|Module Name | RTL Object                            | Inference | Size (Depth x Width) | Primitives  | 
++------------+---------------------------------------+-----------+----------------------+-------------+
+|fpga_top    | system_inst/ram_inst/image_memory_reg | Implied   | 64 x 8               | RAM64M x 6  | 
++------------+---------------------------------------+-----------+----------------------+-------------+
+
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:01:09 ; elapsed = 00:01:18 . Memory (MB): peak = 1834.348 ; gain = 992.738
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:01:20 ; elapsed = 00:01:30 . Memory (MB): peak = 2096.242 ; gain = 1254.633
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:01:20 ; elapsed = 00:01:30 . Memory (MB): peak = 2096.242 ; gain = 1254.633
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Rebuilding User Hierarchy
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:01:21 ; elapsed = 00:01:30 . Memory (MB): peak = 2096.242 ; gain = 1254.633
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Ports
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Ports : Time (s): cpu = 00:01:21 ; elapsed = 00:01:30 . Memory (MB): peak = 2096.242 ; gain = 1254.633
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:01:21 ; elapsed = 00:01:30 . Memory (MB): peak = 2096.242 ; gain = 1254.633
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Nets
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Nets : Time (s): cpu = 00:01:21 ; elapsed = 00:01:30 . Memory (MB): peak = 2096.242 ; gain = 1254.633
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+Report BlackBoxes: 
++-+--------------+----------+
+| |BlackBox name |Instances |
++-+--------------+----------+
++-+--------------+----------+
+
+Report Cell Usage: 
++------+-------+------+
+|      |Cell   |Count |
++------+-------+------+
+|1     |BUFG   |     1|
+|2     |CARRY4 |    10|
+|3     |LUT1   |     5|
+|4     |LUT2   |    37|
+|5     |LUT3   |    40|
+|6     |LUT4   |    37|
+|7     |LUT5   |    25|
+|8     |LUT6   |    66|
+|9     |RAM64M |     6|
+|10    |FDPE   |     2|
+|11    |FDRE   |   231|
+|12    |FDSE   |     3|
+|13    |IBUF   |    15|
+|14    |OBUF   |    17|
++------+-------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:01:21 ; elapsed = 00:01:30 . Memory (MB): peak = 2096.242 ; gain = 1254.633
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 1 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:55 ; elapsed = 00:01:23 . Memory (MB): peak = 2096.242 ; gain = 1210.949
+Synthesis Optimization Complete : Time (s): cpu = 00:01:21 ; elapsed = 00:01:31 . Memory (MB): peak = 2096.242 ; gain = 1254.633
+INFO: [Netlist 29-5289] Load Part complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.010 . Memory (MB): peak = 2096.242 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Project 1-571] Translating synthesized netlist
+INFO: [Netlist 29-5289] Open Synthesis Results complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.335 . Memory (MB): peak = 2105.465 ; gain = 9.223 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Setting Enhanced DCP Attributes complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2105.465 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Create Netlist complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.336 . Memory (MB): peak = 2105.465 ; gain = 9.223 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] DCP Stitching complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.002 . Memory (MB): peak = 2105.465 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Edif Stitching complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2105.465 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.005 . Memory (MB): peak = 2105.465 ; gain = 0.000
+INFO: [Netlist 29-17] Analyzing 16 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Netlist 29-5289] Process Internal Macro Cells complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.162 . Memory (MB): peak = 2105.465 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Finish Netlist Setup complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.002 . Memory (MB): peak = 2105.465 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Post Process Netlist complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.221 . Memory (MB): peak = 2105.465 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Open And Process Netlist complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.580 . Memory (MB): peak = 2105.465 ; gain = 9.223 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Extract Resynth RTDs complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2105.465 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Create Floor Plan complete. Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 2105.465 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Netlist 29-5289] Process Design Block Model complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2105.465 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Initializing Timer complete. Time (s): cpu = 00:00:01 ; elapsed = 00:00:01 . Memory (MB): peak = 2109.086 ; gain = 3.621 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Update AIE/NOC connections complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2109.086 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Run MLO (early) complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.041 . Memory (MB): peak = 2109.086 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Shape Building complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.069 . Memory (MB): peak = 2109.086 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Read Chipscope complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.123 . Memory (MB): peak = 2109.086 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Read Early XDC complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2109.086 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Read Normal XDC complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2109.086 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Read Late XDC complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2109.086 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Read Chipscope complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2109.086 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+INFO: [Netlist 29-5289] Read Constraints -> Run MLO (late) complete. Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.123 . Memory (MB): peak = 2109.086 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints (total) complete. Time (s): cpu = 00:00:02 ; elapsed = 00:00:02 . Memory (MB): peak = 2109.086 ; gain = 3.621 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Finish Opening Design complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.003 . Memory (MB): peak = 2109.086 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2109.086 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 6 instances were transformed.
+  RAM64M => RAM64M (RAMD64E(x4)): 6 instances
+
+Synth Design complete | Checksum: e51077c9
+INFO: [Common 17-83] Releasing license: Vivado_Synthesis
+109 Infos, 3 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:01:33 ; elapsed = 00:02:14 . Memory (MB): peak = 2109.117 ; gain = 1469.488
+INFO: [Vivado 12-29895] Writing design checkpoint to DCP format
+Write ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.005 . Memory (MB): peak = 2109.117 ; gain = 0.000
+INFO: [Common 17-1381] The checkpoint 'E:/Vivado_Workspace/Hamming_Encoder_Decoder_Project/Hamming_Encoder_Decoder_Project.runs/synth_1/fpga_top.dcp' has been generated.
+INFO: [Vivado 12-24828] Executing command : report_utilization -file fpga_top_utilization_synth.rpt -pb fpga_top_utilization_synth.pb
+INFO: [Common 17-206] Exiting Vivado at Tue Dec  8 18:19:07 2026...
