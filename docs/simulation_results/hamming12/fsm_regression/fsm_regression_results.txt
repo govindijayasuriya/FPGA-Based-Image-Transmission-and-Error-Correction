@@ -1,0 +1,65 @@
+﻿FSM CONTROLLER - REGRESSION VERIFICATION
+========================================
+
+Date: December 6, 2026
+Tool: Vivado 2026.2
+FPGA: Nexys A7-100T
+Device: xc7a100tcsg324-1
+
+DESIGN INFORMATION
+------------------
+Design module: controller.v
+Testbench: tb_controller_advanced.v
+Clock frequency: 100 MHz
+Pixels per operation: 2
+
+PURPOSE
+-------
+Verify that the standalone FSM controller
+continues to operate correctly after merging
+and integrating the Hamming(12,8), BPSK,
+Image ROM and Image RAM modules.
+
+REGRESSION RESULTS
+------------------
+Test 1: Transceiver already busy
+Passed checks: 7
+Result: PASS
+
+Test 2: Delayed reception
+Passed checks: 4
+Result: PASS
+
+Test 3: Start request while busy
+Passed checks: 6
+Result: PASS
+
+Test 4: Restart after completion
+Passed checks: 6
+Result: PASS
+
+Test 5: Reset during transmission
+Passed checks: 12
+Result: PASS
+
+FINAL SUMMARY
+-------------
+Passed checks: 35
+Failed checks: 0
+Simulation finish time: 4626 ns
+Result: ALL ADVANCED TESTS PASSED
+
+CONCLUSION
+----------
+The FSM controller successfully passed all
+advanced standalone regression checks.
+
+The results are consistent with the previous
+advanced FSM verification.
+
+LIMITATIONS
+-----------
+Behavioral simulation only.
+The testbench uses a mock transceiver.
+Complete integrated image transmission and
+physical FPGA operation remain to be verified.

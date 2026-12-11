@@ -1,0 +1,61 @@
+﻿INTEGRATED IMAGE TRANSMISSION VERIFICATION
+==========================================
+
+Date: December 6, 2026
+Tool: Vivado 2026.2
+Target FPGA: Nexys A7-100T
+Device: xc7a100tcsg324-1
+
+DESIGN CONFIGURATION
+--------------------
+Top module: hamming_top.v
+Testbench: tb_top.v
+Clock frequency: 100 MHz
+Image dimensions: 8 x 8
+Pixels per image: 64
+Pixel width: 8 bits
+Hamming code: (12,8)
+Encoded pixel width: 12 bits
+BPSK samples per symbol: 4
+BPSK samples per codeword: 48
+
+TEST COVERAGE
+-------------
+Normal transmission: 1 image operation
+Error without correction: 1 image operation
+Error with correction: 1 image operation
+Valid error positions: 12 image operations
+Invalid error positions: 4 image operations
+Disabled error injector: 1 image operation
+
+FINAL RESULTS
+-------------
+Compilation: PASS
+Elaboration: PASS
+First-pixel verification: PASS
+Total image operations: 20
+Total pixels processed: 1280
+Passed checks: 16842
+Failed checks: 0
+Verification success rate: 100 percent
+Simulation finish time: 730056 ns
+
+RESULT: ALL INTEGRATED TESTS PASSED
+
+CONCLUSION
+----------
+The integrated Hamming(12,8), BPSK,
+channel error injector, FSM controller,
+Image ROM and Image RAM system successfully
+passed all planned integrated behavioral
+simulation checks.
+
+LIMITATIONS
+-----------
+Behavioral simulation only.
+The channel is a digital wire model.
+Single-bit error correction is supported.
+Physical FPGA performance is not yet measured.
+Synthesis, implementation and hardware
+verification of the integrated design remain
+pending.

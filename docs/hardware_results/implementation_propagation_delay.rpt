@@ -1,0 +1,132 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2026.2 (win64) Build 6713330 Sat Nov 07 01:26:36 MST 2026
+| Date         : Thu Dec  3 23:10:02 2026
+| Host         : LAPTOP-JDF9GAQE running 64-bit major release  (build 9200)
+| Command      : report_timing -from [get_ports {sw[*]}] -to [get_ports {led[*]}] -delay_type max -max_paths 5 -file E:/Projects/FPGA-Hamming-Encoder-Decoder/docs/hardware_results/implementation_propagation_delay.rpt
+| Design       : hamming_top
+| Device       : 7a100t-csg324
+| Speed File   : -1  PRODUCTION 1.23 2018-06-13
+| Design State : Routed
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack:                    inf
+  Source:                 sw[0]
+                            (input port)
+  Destination:            led[1]
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        9.506ns  (logic 5.365ns (56.438%)  route 4.141ns (43.562%))
+  Logic Levels:           3  (IBUF=1 LUT3=1 OBUF=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    J15                                               0.000     0.000 r  sw[0] (IN)
+                         net (fo=0)                   0.000     0.000    sw[0]
+    J15                  IBUF (Prop_ibuf_I_O)         1.478     1.478 r  sw_IBUF[0]_inst/O
+                         net (fo=4, routed)           1.869     3.347    led_OBUF[2]
+    SLICE_X0Y86          LUT3 (Prop_lut3_I2_O)        0.150     3.497 r  led_OBUF[1]_inst_i_1/O
+                         net (fo=1, routed)           2.272     5.768    led_OBUF[1]
+    K15                  OBUF (Prop_obuf_I_O)         3.737     9.506 r  led_OBUF[1]_inst/O
+                         net (fo=0)                   0.000     9.506    led[1]
+    K15                                                               r  led[1] (OUT)
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 sw[3]
+                            (input port)
+  Destination:            led[0]
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        9.272ns  (logic 5.122ns (55.239%)  route 4.150ns (44.761%))
+  Logic Levels:           3  (IBUF=1 LUT3=1 OBUF=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    R15                                               0.000     0.000 r  sw[3] (IN)
+                         net (fo=0)                   0.000     0.000    sw[3]
+    R15                  IBUF (Prop_ibuf_I_O)         1.477     1.477 r  sw_IBUF[3]_inst/O
+                         net (fo=5, routed)           1.709     3.186    led_OBUF[6]
+    SLICE_X0Y90          LUT3 (Prop_lut3_I0_O)        0.124     3.310 r  led_OBUF[0]_inst_i_1/O
+                         net (fo=1, routed)           2.441     5.751    led_OBUF[0]
+    H17                  OBUF (Prop_obuf_I_O)         3.520     9.272 r  led_OBUF[0]_inst/O
+                         net (fo=0)                   0.000     9.272    led[0]
+    H17                                                               r  led[0] (OUT)
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 sw[7]
+                            (input port)
+  Destination:            led[13]
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        9.150ns  (logic 5.186ns (56.676%)  route 3.964ns (43.324%))
+  Logic Levels:           3  (IBUF=1 LUT2=1 OBUF=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    R13                                               0.000     0.000 r  sw[7] (IN)
+                         net (fo=0)                   0.000     0.000    sw[7]
+    R13                  IBUF (Prop_ibuf_I_O)         1.508     1.508 r  sw_IBUF[7]_inst/O
+                         net (fo=4, routed)           1.882     3.390    sw_IBUF[7]
+    SLICE_X0Y69          LUT2 (Prop_lut2_I1_O)        0.124     3.514 r  led_OBUF[13]_inst_i_1/O
+                         net (fo=1, routed)           2.082     5.596    led_OBUF[13]
+    V14                  OBUF (Prop_obuf_I_O)         3.554     9.150 r  led_OBUF[13]_inst/O
+                         net (fo=0)                   0.000     9.150    led[13]
+    V14                                                               r  led[13] (OUT)
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 sw[7]
+                            (input port)
+  Destination:            led[12]
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        8.966ns  (logic 5.412ns (60.354%)  route 3.555ns (39.646%))
+  Logic Levels:           3  (IBUF=1 LUT2=1 OBUF=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    R13                                               0.000     0.000 r  sw[7] (IN)
+                         net (fo=0)                   0.000     0.000    sw[7]
+    R13                  IBUF (Prop_ibuf_I_O)         1.508     1.508 r  sw_IBUF[7]_inst/O
+                         net (fo=4, routed)           1.882     3.390    sw_IBUF[7]
+    SLICE_X0Y69          LUT2 (Prop_lut2_I1_O)        0.150     3.540 r  led_OBUF[12]_inst_i_1/O
+                         net (fo=1, routed)           1.673     5.213    led_OBUF[12]
+    V15                  OBUF (Prop_obuf_I_O)         3.754     8.966 r  led_OBUF[12]_inst/O
+                         net (fo=0)                   0.000     8.966    led[12]
+    V15                                                               r  led[12] (OUT)
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 sw[7]
+                            (input port)
+  Destination:            led[14]
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        8.926ns  (logic 5.202ns (58.285%)  route 3.723ns (41.715%))
+  Logic Levels:           3  (IBUF=1 LUT4=1 OBUF=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    R13                                               0.000     0.000 r  sw[7] (IN)
+                         net (fo=0)                   0.000     0.000    sw[7]
+    R13                  IBUF (Prop_ibuf_I_O)         1.508     1.508 r  sw_IBUF[7]_inst/O
+                         net (fo=4, routed)           1.656     3.164    sw_IBUF[7]
+    SLICE_X0Y69          LUT4 (Prop_lut4_I3_O)        0.124     3.288 r  led_OBUF[14]_inst_i_1/O
+                         net (fo=1, routed)           2.067     5.355    led_OBUF[14]
+    V12                  OBUF (Prop_obuf_I_O)         3.570     8.926 r  led_OBUF[14]_inst/O
+                         net (fo=0)                   0.000     8.926    led[14]
+    V12                                                               r  led[14] (OUT)
+  -------------------------------------------------------------------    -------------------
+
+
+
+

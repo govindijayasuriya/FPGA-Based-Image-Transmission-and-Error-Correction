@@ -1,35 +1,29 @@
 `timescale 1ns/1ps
 
+// Symbol error injector for the BPSK channel.
+// Each codeword bit is sent as one BPSK symbol (4 carrier samples).
+// To corrupt a bit, every sample of that symbol is inverted.
+// Inverting the carrier is a 180 degree phase shift, so the
+// demodulator reads that symbol as the opposite bit.
+
 module error_injector (
-    input  wire [6:0] codeword,      // 7-bit codeword from the encoder
-    input  wire [2:0] error_pos,     // position to flip (1-7), 0 = no error
-    input  wire       error_enable,  // 1 = inject error, 0 = pass through
-    output wire [6:0] received       // codeword after the "noisy channel"
+    input  wire signed [1:0] sample_in,     // carrier sample from the modulator
+    input  wire        [3:0] symbol_pos,    // symbol being sent now (1-12)
+    input  wire              error_enable,  // 1 = inject error, 0 = pass through
+    input  wire        [3:0] error_pos,     // symbol to corrupt (1-12), 0 = no error
+    output wire signed [1:0] sample_out     // sample after the channel
 );
 
-    // error_mask has a 1 only at the bit we want to flip
-    reg [6:0] error_mask;
+    // a 12-bit codeword only has positions 1 to 12
+    // 0 and 13-15 must never cause an error
+    wire valid_pos;
+    assign valid_pos = (error_pos >= 4'd1) && (error_pos <= 4'd12);
 
-    always @(*) begin
+    // flip only the samples that belong to the selected symbol
+    wire flip;
+    assign flip = error_enable && valid_pos && (symbol_pos == error_pos);
 
-        error_mask = 7'b0000000;
-
-        if (error_enable) begin
-            case (error_pos)
-                3'd1: error_mask = 7'b0000001;   // position 1 -> codeword[0]
-                3'd2: error_mask = 7'b0000010;   // position 2 -> codeword[1]
-                3'd3: error_mask = 7'b0000100;   // position 3 -> codeword[2]
-                3'd4: error_mask = 7'b0001000;   // position 4 -> codeword[3]
-                3'd5: error_mask = 7'b0010000;   // position 5 -> codeword[4]
-                3'd6: error_mask = 7'b0100000;   // position 6 -> codeword[5]
-                3'd7: error_mask = 7'b1000000;   // position 7 -> codeword[6]
-                default: error_mask = 7'b0000000; // position 0 -> no error
-            endcase
-        end
-
-    end
-
-    // XOR with 1 flips a bit, XOR with 0 keeps it the same
-    assign received = codeword ^ error_mask;
+    // -sample_in turns +1 into -1 and -1 into +1 (0 stays 0)
+    assign sample_out = flip ? -sample_in : sample_in;
 
 endmodule

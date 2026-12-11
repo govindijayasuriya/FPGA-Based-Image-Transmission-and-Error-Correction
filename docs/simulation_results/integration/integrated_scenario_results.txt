@@ -1,0 +1,206 @@
+﻿SCENARIO 1: Normal transmission
+SCENARIO 1: Normal transmission
+Pixel 0: Original=42 Expected=42 Received=42
+Transmissions: 64
+Receptions   : 64
+RAM writes   : 64
+Expected pixel matches: 64 / 64
+Exact original matches: 64 / 64
+Original pixel recovery: 100.00%
+Wait cycles: 3584
+SCENARIO RESULT: PASS
+SCENARIO 2: Error without correction
+Pixel 0: Original=42 Expected=62 Received=62
+Transmissions: 64
+Receptions   : 64
+RAM writes   : 64
+Expected pixel matches: 64 / 64
+Exact original matches: 0 / 64
+Original pixel recovery: 0.00%
+Wait cycles: 3584
+SCENARIO RESULT: PASS
+SCENARIO 3: Error with correction
+Pixel 0: Original=42 Expected=42 Received=42
+Transmissions: 64
+Receptions   : 64
+RAM writes   : 64
+Expected pixel matches: 64 / 64
+Exact original matches: 64 / 64
+Original pixel recovery: 100.00%
+Wait cycles: 3584
+SCENARIO RESULT: PASS
+SCENARIO 4: Valid error position test
+Pixel 0: Original=42 Expected=42 Received=42
+Transmissions: 64
+Receptions   : 64
+RAM writes   : 64
+Expected pixel matches: 64 / 64
+Exact original matches: 64 / 64
+Original pixel recovery: 100.00%
+Wait cycles: 3584
+SCENARIO RESULT: PASS
+SCENARIO 5: Valid error position test
+Pixel 0: Original=42 Expected=42 Received=42
+Transmissions: 64
+Receptions   : 64
+RAM writes   : 64
+Expected pixel matches: 64 / 64
+Exact original matches: 64 / 64
+Original pixel recovery: 100.00%
+Wait cycles: 3584
+SCENARIO RESULT: PASS
+SCENARIO 6: Valid error position test
+Pixel 0: Original=42 Expected=42 Received=42
+Transmissions: 64
+Receptions   : 64
+RAM writes   : 64
+Expected pixel matches: 64 / 64
+Exact original matches: 64 / 64
+Original pixel recovery: 100.00%
+Wait cycles: 3584
+SCENARIO RESULT: PASS
+SCENARIO 7: Valid error position test
+Pixel 0: Original=42 Expected=42 Received=42
+Transmissions: 64
+Receptions   : 64
+RAM writes   : 64
+Expected pixel matches: 64 / 64
+Exact original matches: 64 / 64
+Original pixel recovery: 100.00%
+Wait cycles: 3584
+SCENARIO RESULT: PASS
+SCENARIO 8: Valid error position test
+Pixel 0: Original=42 Expected=42 Received=42
+Transmissions: 64
+Receptions   : 64
+RAM writes   : 64
+Expected pixel matches: 64 / 64
+Exact original matches: 64 / 64
+Original pixel recovery: 100.00%
+Wait cycles: 3584
+SCENARIO RESULT: PASS
+SCENARIO 9: Valid error position test
+Pixel 0: Original=42 Expected=42 Received=42
+Transmissions: 64
+Receptions   : 64
+RAM writes   : 64
+Expected pixel matches: 64 / 64
+Exact original matches: 64 / 64
+Original pixel recovery: 100.00%
+Wait cycles: 3584
+SCENARIO RESULT: PASS
+SCENARIO 10: Valid error position test
+Pixel 0: Original=42 Expected=42 Received=42
+Transmissions: 64
+Receptions   : 64
+RAM writes   : 64
+Expected pixel matches: 64 / 64
+Exact original matches: 64 / 64
+Original pixel recovery: 100.00%
+Wait cycles: 3584
+SCENARIO RESULT: PASS
+SCENARIO 11: Valid error position test
+Pixel 0: Original=42 Expected=42 Received=42
+Transmissions: 64
+Receptions   : 64
+RAM writes   : 64
+Expected pixel matches: 64 / 64
+Exact original matches: 64 / 64
+Original pixel recovery: 100.00%
+Wait cycles: 3584
+SCENARIO RESULT: PASS
+SCENARIO 12: Valid error position test
+Pixel 0: Original=42 Expected=42 Received=42
+Transmissions: 64
+Receptions   : 64
+RAM writes   : 64
+Expected pixel matches: 64 / 64
+Exact original matches: 64 / 64
+Original pixel recovery: 100.00%
+Wait cycles: 3584
+SCENARIO RESULT: PASS
+SCENARIO 13: Valid error position test
+Pixel 0: Original=42 Expected=42 Received=42
+Transmissions: 64
+Receptions   : 64
+RAM writes   : 64
+Expected pixel matches: 64 / 64
+Exact original matches: 64 / 64
+Original pixel recovery: 100.00%
+Wait cycles: 3584
+SCENARIO RESULT: PASS
+SCENARIO 14: Valid error position test
+Pixel 0: Original=42 Expected=42 Received=42
+Transmissions: 64
+Receptions   : 64
+RAM writes   : 64
+Expected pixel matches: 64 / 64
+Exact original matches: 64 / 64
+Original pixel recovery: 100.00%
+Wait cycles: 3584
+SCENARIO RESULT: PASS
+SCENARIO 15: Valid error position test
+Pixel 0: Original=42 Expected=42 Received=42
+Transmissions: 64
+Receptions   : 64
+RAM writes   : 64
+Expected pixel matches: 64 / 64
+Exact original matches: 64 / 64
+Original pixel recovery: 100.00%
+Wait cycles: 3584
+SCENARIO RESULT: PASS
+SCENARIO 16: Invalid error position 0
+Pixel 0: Original=42 Expected=42 Received=42
+Transmissions: 64
+Receptions   : 64
+RAM writes   : 64
+Expected pixel matches: 64 / 64
+Exact original matches: 64 / 64
+Original pixel recovery: 100.00%
+Wait cycles: 3584
+SCENARIO RESULT: PASS
+SCENARIO 17: Invalid error position test
+Pixel 0: Original=42 Expected=42 Received=42
+Transmissions: 64
+Receptions   : 64
+RAM writes   : 64
+Expected pixel matches: 64 / 64
+Exact original matches: 64 / 64
+Original pixel recovery: 100.00%
+Wait cycles: 3584
+SCENARIO RESULT: PASS
+SCENARIO 18: Invalid error position test
+Pixel 0: Original=42 Expected=42 Received=42
+Transmissions: 64
+Receptions   : 64
+RAM writes   : 64
+Expected pixel matches: 64 / 64
+Exact original matches: 64 / 64
+Original pixel recovery: 100.00%
+Wait cycles: 3584
+SCENARIO RESULT: PASS
+SCENARIO 19: Invalid error position test
+Pixel 0: Original=42 Expected=42 Received=42
+Transmissions: 64
+Receptions   : 64
+RAM writes   : 64
+Expected pixel matches: 64 / 64
+Exact original matches: 64 / 64
+Original pixel recovery: 100.00%
+Wait cycles: 3584
+SCENARIO RESULT: PASS
+SCENARIO 20: Disabled error injector test
+Pixel 0: Original=42 Expected=42 Received=42
+Transmissions: 64
+Receptions   : 64
+RAM writes   : 64
+Expected pixel matches: 64 / 64
+Exact original matches: 64 / 64
+Original pixel recovery: 100.00%
+Wait cycles: 3584
+SCENARIO RESULT: PASS
+Total scenarios : 20
+Total pixels    : 1280
+Passed checks   : 16842
+Failed checks   : 0
+RESULT: ALL INTEGRATED TESTS PASSED

@@ -1,0 +1,73 @@
+FSM CONTROLLER - ADVANCED BEHAVIORAL SIMULATION
+================================================
+
+Date: December 5, 2026
+Tool: Vivado 2026.2
+FPGA: Nexys A7-100T
+Device: xc7a100tcsg324-1
+
+Design module: controller.v
+Testbench: tb_controller_advanced.v
+
+TEST CONFIGURATION
+------------------
+Clock frequency: 100 MHz
+Clock period: 10 ns
+Number of pixels per operation: 2
+Pixel addresses: 0 and 1
+Normal mock transceiver delay: 48 clock cycles
+Simulation timeout: 100000 ns
+
+ADVANCED TEST RESULTS
+---------------------
+Test 1: Transceiver already busy
+Passed checks: 7
+Result: PASS
+
+Test 2: Delayed reception
+Passed checks: 4
+Result: PASS
+
+Test 3: Start request while busy
+Passed checks: 6
+Result: PASS
+
+Test 4: Restart after completion
+Passed checks: 6
+Result: PASS
+
+Test 5: Reset during transmission and recovery
+Passed checks: 12
+Result: PASS
+
+FINAL SIMULATION RESULTS
+------------------------
+Total test scenarios: 5
+Total verification checks: 35
+Passed checks: 35
+Failed checks: 0
+Success rate: 100%
+
+Simulation duration: 4626 ns
+Simulation duration: 4.626 us
+
+FINAL RESULT: ALL ADVANCED TESTS PASSED
+
+CONCLUSION
+----------
+The FSM controller successfully handles transceiver
+unavailability, delayed reception, additional start
+requests during operation, repeated image processing
+operations and reset recovery under tested conditions.
+
+No controller modifications were required to pass
+these advanced tests.
+
+LIMITATIONS
+-----------
+The transceiver is manually simulated by the testbench.
+Actual BPSK modulation and demodulation are not tested.
+Reset during the memory-write state is not tested.
+Integrated image transmission and reconstruction
+remain pending.
+Physical FPGA verification remains pending.

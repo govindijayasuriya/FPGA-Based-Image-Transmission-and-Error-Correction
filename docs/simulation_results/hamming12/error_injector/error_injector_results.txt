@@ -1,0 +1,43 @@
+BPSK SYMBOL ERROR INJECTOR
+BEHAVIORAL SIMULATION RESULTS
+==============================
+
+Tool: Vivado 2026.2
+FPGA: Nexys A7-100T
+Device: xc7a100tcsg324-1
+
+Design module: error_injector.v
+Testbench: tb_error_injector.v
+
+TEST CONFIGURATION
+------------------
+Signed carrier sample width: 2 bits
+Error position width: 4 bits
+Valid error positions: 1 to 12
+Invalid error positions: 0, 13, 14, 15
+
+SIMULATION RESULTS
+------------------
+Total cases tested: 1536
+Passed cases: 1536
+Reported inverted samples: 36
+Failed cases: 0
+Pass rate: 100%
+Simulation duration: 15410 ns
+
+VERIFIED BEHAVIOR
+-----------------
+Selected symbol inversion: PASS
+Unselected symbols unchanged: PASS
+Disabled error injection: PASS
+Invalid error position handling: PASS
+
+RESULT: ALL 1536 ERROR INJECTOR CASES PASSED
+
+LIMITATIONS
+-----------
+This simulation verifies the individual error
+injector under the testbench conditions.
+
+Complete BPSK transmission, image recovery and
+physical FPGA verification remain pending.

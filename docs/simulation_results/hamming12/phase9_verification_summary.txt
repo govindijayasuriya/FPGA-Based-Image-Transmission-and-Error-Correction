@@ -1,0 +1,49 @@
+﻿PHASE 9 - INDIVIDUAL MODULE VERIFICATION
+=========================================
+
+Date: December 6, 2026
+Tool: Vivado 2026.2
+Target FPGA: Nexys A7-100T
+Device: xc7a100tcsg324-1
+
+VERIFICATION SUMMARY
+--------------------
+Hamming encoder      : 256 passed
+Hamming decoder      : 3328 passed
+Error injector       : 1536 passed
+BPSK communication   : 53668 passed
+Image ROM            : 64 passed
+Image RAM            : 64 passed
+FSM regression       : 35 passed
+
+Total passed tests and checks: 58951
+Total reported failures: 0
+
+MODULE STATUS
+-------------
+Hamming(12,8) encoder       : PASS
+Hamming(12,8) decoder       : PASS
+Error injector             : PASS
+BPSK communication system  : PASS
+Image ROM                  : PASS
+Image RAM                  : PASS
+FSM controller regression  : PASS
+
+CONCLUSION
+----------
+All planned individual subsystem behavioral
+verification tests completed successfully.
+
+The system is ready for end-to-end integrated
+image transmission verification.
+
+LIMITATIONS
+-----------
+The total combines different types of tests
+and individual verification checks.
+
+It does not represent 58951 transmitted images.
+
+Physical FPGA verification, implementation,
+timing closure and complete integrated image
+transmission remain pending.

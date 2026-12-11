@@ -1,0 +1,9 @@
+Time resolution is 1 ps
+UART TRANSMITTER TEST
+=====================
+PASS: UART transmitted 0xA5 correctly
+$finish called at time : 86855 ns : File "E:/Projects/FPGA-Hamming-Encoder-Decoder/simulation/uart/tb_uart_tx.v" Line 81
+UART TRANSMITTER TEST
+=====================
+PASS: UART transmitted 0xA5 correctly
+$finish called at time : 86855 ns : File "E:/Projects/FPGA-Hamming-Encoder-Decoder/simulation/uart/tb_uart_tx.v" Line 81

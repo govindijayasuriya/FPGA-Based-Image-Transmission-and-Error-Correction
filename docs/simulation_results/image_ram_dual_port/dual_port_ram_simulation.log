@@ -1,0 +1,27 @@
+Time resolution is 1 ps
+DUAL READ PORT IMAGE RAM TEST
+=============================
+TEST 1: All 64 pixels written
+TEST 2: Original port checks completed
+TEST 3: UART port checks completed
+TEST 4: Simultaneous read checks completed
+TEST 5: Read-disable checks completed
+=============================
+Pixels written: 64
+Total checks: 258
+Total errors: 0
+DUAL PORT IMAGE RAM TEST PASSED
+$finish called at time : 2586 ns : File "E:/Projects/FPGA-Hamming-Encoder-Decoder/simulation/image_processing/tb_image_ram_dual_port.v" Line 184
+DUAL READ PORT IMAGE RAM TEST
+=============================
+TEST 1: All 64 pixels written
+TEST 2: Original port checks completed
+TEST 3: UART port checks completed
+TEST 4: Simultaneous read checks completed
+TEST 5: Read-disable checks completed
+=============================
+Pixels written: 64
+Total checks: 258
+Total errors: 0
+DUAL PORT IMAGE RAM TEST PASSED
+$finish called at time : 2586 ns : File "E:/Projects/FPGA-Hamming-Encoder-Decoder/simulation/image_processing/tb_image_ram_dual_port.v" Line 184

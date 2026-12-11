@@ -1,0 +1,59 @@
+Time resolution is 1 ps
+================================
+FPGA UART IMAGE INTEGRATION TEST
+================================
+TEST 1: Normal image
+Expected pixel matches: 64 / 64
+Received packet header: aa 55
+Completed packets: 1
+--------------------------------
+TEST 2: Corrupted image
+Expected pixel matches: 64 / 64
+Received packet header: aa 55
+Completed packets: 2
+--------------------------------
+TEST 3: Corrected image
+Expected pixel matches: 64 / 64
+Received packet header: aa 55
+Completed packets: 3
+--------------------------------
+================================
+FINAL UART INTEGRATION RESULTS
+Packets received: 3
+Pixel bytes received: 192
+Total UART bytes: 198
+Accepted starts: 3
+Total checks: 682
+Total errors: 0
+FPGA UART IMAGE TEST PASSED
+================================
+$finish called at time : 17604756 ns : File "E:/Projects/FPGA-Hamming-Encoder-Decoder/simulation/uart/tb_fpga_uart_image.v" Line 465
+================================
+FPGA UART IMAGE INTEGRATION TEST
+================================
+TEST 1: Normal image
+Expected pixel matches: 64 / 64
+Received packet header: aa 55
+Completed packets: 1
+--------------------------------
+TEST 2: Corrupted image
+Expected pixel matches: 64 / 64
+Received packet header: aa 55
+Completed packets: 2
+--------------------------------
+TEST 3: Corrected image
+Expected pixel matches: 64 / 64
+Received packet header: aa 55
+Completed packets: 3
+--------------------------------
+================================
+FINAL UART INTEGRATION RESULTS
+Packets received: 3
+Pixel bytes received: 192
+Total UART bytes: 198
+Accepted starts: 3
+Total checks: 682
+Total errors: 0
+FPGA UART IMAGE TEST PASSED
+================================
+$finish called at time : 17604756 ns : File "E:/Projects/FPGA-Hamming-Encoder-Decoder/simulation/uart/tb_fpga_uart_image.v" Line 465

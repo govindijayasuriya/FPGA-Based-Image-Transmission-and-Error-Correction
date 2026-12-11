@@ -1,0 +1,17 @@
+﻿Test_ID,Test_Name,Expected_LED_Hex,Actual_LED_Hex,Result,Evidence,Notes
+CTRL01,Reset verification,0000,0000,PASS,photos/reset_verification.jpg,User LEDs cleared while FPGA remained configured
+CTRL02,Restart after reset,5685,5685,PASS,photos/restart_after_reset.jpg,Corrected pixel 63 restored
+CTRL03A,Repeated transmission initial attempt,56A5,0000,FAIL,,Unexpected output on initial attempt; cause unconfirmed
+CTRL03B,Repeated transmission retry,56A5,56A5,PASS,photos/repeated_transmission_verification.jpg,Expected corrupted pixel 63 displayed on retry
+CTRL04,Invalid error position 0,4085,4085,OUTPUT MATCH,photos/invalid_error_position_00.jpg,Expected displayed output
+CTRL05,Invalid error position 13,4085,4085,OUTPUT MATCH,photos/invalid_error_position_13.jpg,Fresh transmission not independently observed
+CTRL06,Invalid error position 14,4085,4085,OUTPUT MATCH,photos/invalid_error_position_14.jpg,Reset and restart sequence not independently observed
+CTRL07,Invalid error position 15,4085,4085,OUTPUT MATCH,photos/invalid_error_position_15.jpg,Reset and restart sequence not independently observed
+CTRL08,Readback address changes,VARIOUS,VARIOUS,PASS,hardware_pixel_test_results.csv,Seven selected corrected pixel addresses verified
+CTRL09,Reserved LED15 verification,OFF,OFF,PASS,photos/final_control_verification.jpg,Reserved LED remained off in observed output
+CTRL10,Final corrected transmission,5642,5642,PASS,photos/final_control_verification.jpg,Expected corrected pixel 0 restored
+CTRL11,Start while busy,,,NOT TESTED,,Verified in behavioral simulation only
+CTRL12,Reset during transmission,,,NOT TESTED,,Verified in behavioral simulation only
+CTRL13,Held start single pulse,,,NOT TESTED,,Verified in behavioral simulation only
+CTRL14,Configuration stability during transmission,,,NOT TESTED,,Verified in behavioral simulation only
+CTRL15,Button bounce rejection,,,NOT TESTED,,Verified in behavioral simulation only

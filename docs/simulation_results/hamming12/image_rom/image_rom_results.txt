@@ -1,0 +1,62 @@
+﻿IMAGE ROM - BEHAVIORAL SIMULATION
+=================================
+
+Date: December 6, 2026
+Tool: Vivado 2026.2
+FPGA: Nexys A7-100T
+Device: xc7a100tcsg324-1
+
+DESIGN INFORMATION
+------------------
+Design module: image_rom.v
+Testbench: tb_image_rom.v
+Memory file: image_8x8.mem
+
+MEMORY CONFIGURATION
+--------------------
+Image dimensions: 8 x 8
+Total pixels: 64
+Pixel width: 8 bits
+Address width: 6 bits
+Address range: 0 to 63
+Memory capacity: 512 bits
+Read operation: Synchronous
+
+SIMULATION RESULTS
+------------------
+Compilation: PASS
+Elaboration: PASS
+Total pixels tested: 64
+Passed pixels: 64
+Failed pixels: 0
+Pixel verification accuracy: 100%
+Simulation finish time: 656 ns
+
+EXAMPLE VERIFIED PIXELS
+-----------------------
+Address 0  : 42
+Address 1  : A9
+Address 2  : DA
+Address 3  : D2
+Address 60 : A6
+Address 61 : 93
+Address 62 : 8D
+Address 63 : 85
+
+FINAL RESULT
+------------
+IMAGE ROM TEST PASSED
+
+All 64 pixel addresses returned their expected
+pixel values with zero reported errors.
+
+The ROM successfully provides the original
+image pixels for subsequent Hamming encoding
+and BPSK transmission.
+
+LIMITATIONS
+-----------
+Behavioral simulation only.
+Physical FPGA operation is not yet verified.
+Separate read-enable and data-valid test
+coverage has not yet been confirmed.

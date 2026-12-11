@@ -1,0 +1,65 @@
+INTEGRATED IMAGE TRANSMISSION SYSTEM
+RTL ELABORATION RESULTS
+===================================
+
+Date: December 5, 2026
+Tool: Vivado 2026.2
+FPGA: Nexys A7-100T
+Device: xc7a100tcsg324-1
+Top-level module: hamming_top
+
+SYSTEM CONFIGURATION
+--------------------
+Image dimensions: 8 x 8
+Total pixels: 64
+Pixel width: 8 bits
+Hamming scheme: (12,8)
+Modulation: Digital BPSK
+Samples per symbol: 4
+Correction bypass: Implemented
+FSM final pixel address: 63
+
+SOURCE CONFIGURATION
+--------------------
+Verilog source files: 11
+Memory initialization file: image_8x8.mem
+Memory entries: 64
+First pixel: 0x42
+Last pixel: 0x85
+
+MODULE INSTANCE VERIFICATION
+----------------------------
+controller_inst  : PASS
+rom_inst         : PASS
+encoder_inst     : PASS
+transceiver_inst : PASS
+decoder_inst     : PASS
+ram_inst         : PASS
+
+ELABORATED DESIGN
+-----------------
+RTL cells: 17
+I/O port bits: 30
+Nets: 99
+
+ISSUE RESOLVED
+--------------
+Initial elaboration failed because Vivado could not
+resolve the error_injector module.
+
+The source was removed from the Vivado project and
+re-registered without modifying the Verilog file.
+
+Subsequent RTL elaboration completed successfully.
+
+RESULT
+------
+RTL ELABORATION PASSED
+
+LIMITATIONS
+-----------
+Functional simulation remains pending.
+ROM initialization during simulation is not verified.
+Old FPGA constraints are temporarily disabled.
+Hardware synthesis and implementation remain pending.
+Physical FPGA testing remains pending.

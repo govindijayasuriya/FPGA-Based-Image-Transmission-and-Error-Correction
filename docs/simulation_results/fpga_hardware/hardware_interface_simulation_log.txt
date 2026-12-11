@@ -1,0 +1,39 @@
+Time resolution is 1 ps
+====================================
+NEXYS A7 HARDWARE INTERFACE TEST
+====================================
+TEST 1: Power-on reset
+TEST 2: Start button bouncing
+TEST 3: Normal transmission
+Original pixel matches: 64 / 64
+TEST 4: Corrupted transmission
+Original pixel matches: 0 / 64
+TEST 5: Corrected transmission
+Original pixel matches: 64 / 64
+TEST 6: Held start button
+Original pixel matches: 64 / 64
+TEST 7: Start pressed while busy
+Original pixel matches: 64 / 64
+TEST 8: Configuration stability
+Original pixel matches: 64 / 64
+TEST 9: Reset during transmission
+TEST 10: Restart after reset
+Original pixel matches: 64 / 64
+TEST 11: Invalid position 0
+Original pixel matches: 64 / 64
+TEST: Invalid position 13
+Original pixel matches: 64 / 64
+TEST: Invalid position 14
+Original pixel matches: 64 / 64
+TEST: Invalid position 15
+Original pixel matches: 64 / 64
+====================================
+HARDWARE INTERFACE TEST RESULTS
+====================================
+Total checks : 4351
+Passed       : 4351
+Failed       : 0
+Start pulses : 12
+RESULT: ALL TESTS PASSED
+====================================
+$finish called at time : 434336 ns : File "E:/Projects/FPGA-Hamming-Encoder-Decoder/simulation/tb_nexys_a7_top.v" Line 551
